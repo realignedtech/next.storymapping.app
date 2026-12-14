@@ -29,7 +29,7 @@
 
 {#if headings.length}
 	<nav aria-label="On this page">
-		<p class="mb-3 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">On this page</p>
+		<p class="section-label mb-3">On this page</p>
 		<ul class="space-y-1 border-l border-[var(--border-subtle)]">
 			{#each headings as heading}
 				<li class:pl-3={heading.level === 3}>
@@ -52,11 +52,11 @@
 		border-left: 1px solid transparent;
 		padding: 0.38rem 0 0.38rem 0.85rem;
 		color: var(--text-muted);
-		font-size: 0.76rem;
+		font-size: 0.8125rem;
 		line-height: 1.4;
 		transition: color 160ms ease, border-color 160ms ease;
 	}
 
 	.toc-link:hover { color: var(--text-primary); }
-	.toc-link.active { border-left-color: var(--accent-sky-soft); color: var(--accent-cyan); }
+	.toc-link.active { border-left-color: var(--accent-cyan); color: var(--accent-cyan); font-weight: 600; }
 </style>

@@ -62,13 +62,13 @@
 			description="Direct contact options for product support, licensing, vendor information, and general enquiries about Story Maps for Jira."
 		/>
 
-		<section aria-labelledby="channels-title" class="realigned-band border-y border-[var(--border-subtle)] py-16 sm:py-20">
-			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+		<section aria-labelledby="channels-title" class="realigned-band site-section border-b border-[var(--border-subtle)]">
+			<div class="site-container">
 				<h2 id="channels-title" class="sr-only">Contact options</h2>
-				<div class="grid gap-5 md:grid-cols-3">
+				<div class="grid gap-6 lg:grid-cols-3">
 					{#each channels as channel}
 						<article class="realigned-card flex h-full flex-col rounded-xl p-7">
-							<h3 class="text-xl font-semibold text-[var(--text-primary)]">{channel.title}</h3>
+							<h3 class="text-2xl font-bold tracking-tight">{channel.title}</h3>
 							<p class="mt-3 flex-1 leading-7 text-[var(--text-secondary)]">{channel.description}</p>
 							<a
 								href={channel.href}
@@ -84,13 +84,13 @@
 			</div>
 		</section>
 
-		<section aria-labelledby="support-tips-title" class="bg-[var(--bg-base)] py-16 sm:py-20">
-			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+		<section aria-labelledby="support-tips-title" class="site-section">
+			<div class="site-container">
 				<div class="max-w-3xl">
-					<p class="text-sm font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">Support</p>
-					<h2 id="support-tips-title" class="mt-4 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">What to include when you contact support</h2>
-					<p class="mt-5 text-lg leading-8 text-[var(--text-secondary)]">Good context helps us reproduce the problem and answer on the first reply. Include:</p>
-					<ul class="mt-5 grid gap-3 leading-7 text-[var(--text-secondary)] sm:grid-cols-2">
+					<p class="section-label">Support</p>
+					<h2 id="support-tips-title" class="section-title mt-3">What to include when you contact support</h2>
+					<p class="lead mt-4">Good context helps us reproduce the problem and answer on the first reply. Include:</p>
+					<ul class="mt-5 grid list-disc gap-x-8 gap-y-3 pl-5 leading-7 text-[var(--text-secondary)] marker:text-[var(--accent-cyan)] sm:grid-cols-2">
 						<li>the app edition and hosting type;</li>
 						<li>the Jira project type and the page where the problem occurs;</li>
 						<li>the steps you took and the result you expected;</li>
@@ -102,24 +102,24 @@
 			</div>
 		</section>
 
-		<section aria-labelledby="details-title" class="bg-[var(--bg-base)] py-16 sm:py-20">
-			<div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:items-start lg:px-8">
+		<section aria-labelledby="details-title" class="site-section border-t border-[var(--border-subtle)] bg-[var(--bg-surface-hover)]">
+			<div class="site-container grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
 				<div>
-					<p class="text-sm font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">Company</p>
-					<h2 id="details-title" class="mt-4 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">Realigned Technologies</h2>
-					<p class="mt-5 text-lg leading-8 text-[var(--text-secondary)]">
+					<p class="section-label">Company</p>
+					<h2 id="details-title" class="section-title mt-3">Realigned Technologies</h2>
+					<p class="lead mt-4">
 						A Swiss software company building focused apps for product and delivery teams worldwide.
 					</p>
 					<p class="mt-4 leading-7 text-[var(--text-secondary)]">
-						For security and privacy questions, start with the <a class="font-semibold text-[var(--accent-cyan)] no-underline hover:text-[var(--action-hover)]" href="/trust">Trust Center</a>. To report a security concern, email <a class="font-semibold text-[var(--accent-cyan)] no-underline hover:text-[var(--action-hover)]" href="mailto:info@realigned.io">info@realigned.io</a>.
+						For security and privacy questions, start with the <a class="inline-link" href="/trust">Trust Center</a>. To report a security concern, email <a class="inline-link" href="mailto:info@realigned.io">info@realigned.io</a>.
 					</p>
 					<p class="mt-4 leading-7 text-[var(--text-secondary)]">
-						Looking for a different Realigned product? See all <a class="font-semibold text-[var(--accent-cyan)] no-underline hover:text-[var(--action-hover)]" href="https://realigned.io/contact?utm_source=storymapping_site" rel="noreferrer">contact options on realigned.io</a>.
+						Looking for a different Realigned product? See all <a class="inline-link" href="https://realigned.io/contact?utm_source=storymapping_site" rel="noreferrer">contact options on realigned.io</a>.
 					</p>
 				</div>
 
 				<div class="realigned-card rounded-xl p-7">
-					<h3 class="text-lg font-semibold text-[var(--text-primary)]">Contact details</h3>
+					<h3 class="text-2xl font-bold tracking-tight">Contact details</h3>
 					<address class="mt-4 not-italic leading-7 text-[var(--text-secondary)]">
 						<strong class="font-semibold text-[var(--text-primary)]">Realigned Technologies Ltd</strong><br />
 						Suurstoffi 16<br />
@@ -129,15 +129,15 @@
 					<dl class="mt-5 space-y-3 text-sm leading-6 text-[var(--text-secondary)]">
 						<div>
 							<dt class="font-semibold text-[var(--text-primary)]">Email</dt>
-							<dd><a class="text-[var(--accent-cyan)] no-underline hover:text-[var(--action-hover)]" href="mailto:info@realigned.io">info@realigned.io</a></dd>
+							<dd><a class="inline-link" href="mailto:info@realigned.io">info@realigned.io</a></dd>
 						</div>
 						<div>
 							<dt class="font-semibold text-[var(--text-primary)]">Support</dt>
-							<dd><a class="text-[var(--accent-cyan)] no-underline hover:text-[var(--action-hover)]" href={SUPPORT_PORTAL} target="_blank" rel="noreferrer">Realigned support portal</a></dd>
+							<dd><a class="inline-link" href={SUPPORT_PORTAL} target="_blank" rel="noreferrer">Realigned support portal</a></dd>
 						</div>
 						<div>
 							<dt class="font-semibold text-[var(--text-primary)]">Atlassian Marketplace</dt>
-							<dd><a class="text-[var(--accent-cyan)] no-underline hover:text-[var(--action-hover)]" href={MARKETPLACE} target="_blank" rel="noreferrer">Story Maps for Jira listing</a></dd>
+							<dd><a class="inline-link" href={MARKETPLACE} target="_blank" rel="noreferrer">Story Maps for Jira listing</a></dd>
 						</div>
 					</dl>
 				</div>

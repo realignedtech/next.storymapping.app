@@ -4,10 +4,11 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Outfit', 'system-ui', 'sans-serif'],
+        sans: ['Geist Sans', 'system-ui', 'sans-serif'],
+        heading: ['Outfit', 'Geist Sans', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
-        tight: '-0.011em',
+        tight: '-0.02em',
       },
       // Shared radius scale with windshift-website: a 4px control corner and a
       // 6px card corner. This is the Tailwind v3 equivalent of windshift's

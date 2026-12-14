@@ -1,6 +1,4 @@
 <script>
-	import DottedClouds from './DottedClouds.svelte';
-
 	let {
 		id = undefined,
 		eyebrow = '',
@@ -8,33 +6,40 @@
 		description = '',
 		iconSrc = '',
 		iconAlt = '',
-		compact = false,
+		size = 'default',
+		label,
+		metadata,
 		heading,
 		children
 	} = $props();
+
+	const spacing = {
+		default: 'py-16 sm:py-20',
+		compact: 'py-12 sm:py-16',
+		reading: 'py-8 sm:py-10'
+	};
 </script>
 
-<section aria-labelledby={id} class="realigned-hero relative overflow-hidden text-white {compact ? 'py-16 sm:py-20' : 'py-20 sm:py-24'}">
-	<DottedClouds opacity={0.12} />
-	<div class="relative z-10 mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
-		{#if eyebrow}
-			<div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white/90 backdrop-blur-sm">
-				<span class="h-2 w-2 rounded-full bg-cyan-300"></span>
-				{eyebrow}
-			</div>
+<section aria-labelledby={id} class="realigned-hero {spacing[size]}">
+	<div class="site-container text-center">
+		{#if label || eyebrow}
+			<p class="mb-3 flex items-center justify-center gap-2 text-sm font-medium">
+				{#if label}{@render label()}{:else}{eyebrow}{/if}
+			</p>
 		{/if}
 
 		<div class="flex flex-col items-center justify-center gap-5 sm:flex-row">
 			{#if iconSrc}<img src={iconSrc} width="64" height="64" alt={iconAlt} class="h-16 w-16" />{/if}
-			<h1 {id} class="text-[clamp(38px,6vw,64px)] font-bold leading-[1.06] tracking-tight text-white">
+			<h1 {id} class="max-w-4xl [overflow-wrap:anywhere] {size === 'reading' ? 'section-title' : 'page-title'}">
 				{#if heading}{@render heading()}{:else}{title}{/if}
 			</h1>
 		</div>
 
 		{#if description}
-			<p class="mx-auto mt-6 max-w-3xl text-xl leading-relaxed text-white/80">{description}</p>
+			<p class="lead mx-auto mt-4 max-w-2xl text-balance">{description}</p>
 		{/if}
 
-		{#if children}<div class="mt-10">{@render children()}</div>{/if}
+		{#if metadata}<p class="mt-4 text-sm">{@render metadata()}</p>{/if}
+		{#if children}<div class="mt-8">{@render children()}</div>{/if}
 	</div>
 </section>

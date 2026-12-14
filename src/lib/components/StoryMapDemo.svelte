@@ -1,764 +1,331 @@
 <script>
+	import { tick } from 'svelte';
+	import ArrowLeftRight from '@lucide/svelte/icons/arrow-left-right';
+	import CalendarDays from '@lucide/svelte/icons/calendar-days';
+	import Layers from '@lucide/svelte/icons/layers';
+	import Ellipsis from '@lucide/svelte/icons/ellipsis';
+	import LockKeyhole from '@lucide/svelte/icons/lock-keyhole';
+	import MousePointer2 from '@lucide/svelte/icons/mouse-pointer-2';
+	import Package from '@lucide/svelte/icons/package';
+	import ShoppingBag from '@lucide/svelte/icons/shopping-bag';
+	import IssueKey from './IssueKey.svelte';
+	import { epics, issues, lanes } from './storyMapExample.js';
+
+	const statuses = ['To do', 'In progress', 'Done'];
 	let mode = $state('sprint');
-	let menuOpen = $state(false);
-
-	/** Card currently being dragged: { lane, col, index }. */
+	let cards = $state(issues.map((issue) => ({ ...issue })));
 	let dragging = $state(null);
-	/** Cell the pointer is over during a drag: { lane, col }. */
-	let dropTarget = $state(null);
+	let target = $state(null);
+	let draft = $state(null);
+	let dialog;
+	let board;
 
-	const activities = [
-		{ title: 'Search for Product', key: 'SMD-1' },
-		{ title: 'View Product Page', key: 'SMD-2' },
-		{ title: 'Add to Shopping Cart', key: 'SMD-3' },
-		{ title: 'View Shopping Cart', key: 'SMD-4' },
-		{ title: 'Start Check-Out', key: 'SMD-5' }
-	];
-
-	// Each lane holds one array of cards per activity column. Cards move between
-	// cells on drop, so this is $state rather than a frozen fixture.
-	let boards = $state({
-		sprint: {
-			label: 'Sprints',
-			lanes: [
-				{
-					name: 'Sprint 1',
-					action: 'Start Sprint',
-					columns: [
-						[
-							{ title: 'Show search suggestions', key: 'SMD-10', type: 'task', est: 3, status: 'todo' },
-							{ title: 'Improve search results', key: 'SMD-31', type: 'task', est: 2, status: 'todo' }
-						],
-						[{ title: 'Display pricing', key: 'SMD-9', type: 'story', est: 6, status: 'progress' }],
-						[{ title: 'Display related products', key: 'SMD-6', type: 'story', est: 2, status: 'done' }],
-						[
-							{
-								title: 'Display total at the bottom of the list!',
-								key: 'SMD-7',
-								type: 'story',
-								est: 4,
-								priority: true,
-								status: 'progress'
-							}
-						],
-						[{ title: 'Add payment details form', key: 'SMD-12', type: 'task', est: 5, status: 'done' }]
-					]
-				},
-				{
-					name: 'Backlog',
-					columns: [
-						[],
-						[{ title: 'Add animation for moving item.', key: 'SMD-8', type: 'task', est: 3, status: 'todo' }],
-						[{ title: 'Display previously ordered products.', key: 'SMD-13', type: 'story', est: 7, status: 'progress' }],
-						[{ title: 'Incorrect quantity is displayed', key: 'SMD-11', type: 'bug', status: 'todo' }],
-						[]
-					]
-				}
-			]
-		},
-		release: {
-			label: 'Releases',
-			lanes: [
-				{
-					name: 'Release 1.0',
-					meta: '30 Sep',
-					columns: [
-						[{ title: 'Show search suggestions', key: 'SMD-10', type: 'task', est: 3, status: 'progress' }],
-						[
-							{ title: 'Display pricing', key: 'SMD-9', type: 'story', est: 6, status: 'progress' },
-							{ title: 'Add animation for moving item.', key: 'SMD-8', type: 'task', est: 3, status: 'todo' }
-						],
-						[{ title: 'Display related products', key: 'SMD-6', type: 'story', est: 2, status: 'done' }],
-						[
-							{
-								title: 'Display total at the bottom of the list!',
-								key: 'SMD-7',
-								type: 'story',
-								est: 4,
-								priority: true,
-								status: 'progress'
-							}
-						],
-						[{ title: 'Add payment details form', key: 'SMD-12', type: 'task', est: 5, status: 'done' }]
-					]
-				},
-				{
-					name: 'Unscheduled',
-					meta: 'No release',
-					columns: [
-						[{ title: 'Improve search results', key: 'SMD-32', type: 'task', est: 2, status: 'todo' }],
-						[],
-						[{ title: 'Display previously ordered products.', key: 'SMD-13', type: 'story', est: 7, status: 'progress' }],
-						[{ title: 'Incorrect quantity is displayed', key: 'SMD-11', type: 'bug', status: 'todo' }],
-						[]
-					]
-				}
-			]
-		}
-	});
-
-	const board = $derived(boards[mode]);
-
-	/**
-	 * Swimlane badges sum story points per status category — matching the app,
-	 * where an unestimated issue contributes nothing to the total.
-	 */
-	function laneTotals(lane) {
-		const totals = { todo: 0, progress: 0, done: 0 };
-		for (const column of lane.columns) {
-			for (const item of column) totals[item.status] += item.est ?? 0;
-		}
-		return totals;
-	}
-
-	function startDrag(event, lane, col, index) {
-		dragging = { lane, col, index };
-		event.dataTransfer.effectAllowed = 'move';
-		// Firefox only starts a drag once some payload is set.
-		event.dataTransfer.setData('text/plain', boards[mode].lanes[lane].columns[col][index].key);
-	}
-
-	/**
-	 * Where the card would land in this cell, from the pointer position: the
-	 * index it would take, plus the y offset to draw the insertion line at.
-	 * Indices count the dragged card itself, which is still in the DOM.
-	 */
-	function resolveDropSlot(cell, clientY) {
-		const bounds = cell.getBoundingClientRect();
-		const cards = [...cell.children].filter((child) => child.tagName === 'ARTICLE');
-
-		for (let i = 0; i < cards.length; i++) {
-			const rect = cards[i].getBoundingClientRect();
-			if (clientY < rect.top + rect.height / 2) {
-				return { index: i, offset: rect.top - bounds.top - 1 };
-			}
-		}
-
-		const last = cards[cards.length - 1];
+	// Both views project the same issues. Moving a card changes just the
+	// selected assignment and epic, preserving its other assignment.
+	const rows = $derived(lanes[mode].map((name, lane) => {
+		const items = cards.filter((card) => card[mode] === lane);
 		return {
-			index: cards.length,
-			offset: last ? last.getBoundingClientRect().bottom - bounds.top + 1 : 0
+			name,
+			columns: epics.map((_, col) => items.filter((card) => card.epic === col)),
+			totals: statuses.map((status) =>
+				items.reduce((sum, item) => sum + (item.status === status ? item.points : 0), 0))
 		};
+	}));
+
+	function startDrag(event, card) {
+		dragging = card;
+		event.dataTransfer.effectAllowed = 'move';
+		event.dataTransfer.setData('text/plain', card.key);
 	}
 
-	function dragOverCell(event, lane, col) {
+	function dragOver(event, lane, col) {
 		if (!dragging) return;
 		event.preventDefault();
-		event.dataTransfer.dropEffect = 'move';
-		const { index, offset } = resolveDropSlot(event.currentTarget, event.clientY);
-		dropTarget = { lane, col, index, offset };
-	}
-
-	function leaveCell(event, lane, col) {
-		// dragleave also fires when crossing into a child card; ignore those.
-		if (event.currentTarget.contains(event.relatedTarget)) return;
-		if (dropTarget?.lane === lane && dropTarget?.col === col) dropTarget = null;
-	}
-
-	function dropOnCell(event, lane, col) {
-		if (!dragging || !dropTarget) return;
-		event.preventDefault();
-
-		const lanes = boards[mode].lanes;
-		const source = lanes[dragging.lane].columns[dragging.col];
-		const target = lanes[lane].columns[col];
-		const sameCell = dragging.lane === lane && dragging.col === col;
-		let to = dropTarget.index;
-
-		// Dropping either side of the card's own position changes nothing.
-		if (sameCell && (to === dragging.index || to === dragging.index + 1)) {
-			endDrag();
-			return;
-		}
-
-		const [item] = source.splice(dragging.index, 1);
-		if (!item) {
-			endDrag();
-			return;
-		}
-
-		// Removing from the same array shifts every later index down by one.
-		if (sameCell && to > dragging.index) to -= 1;
-		target.splice(to, 0, item);
-		endDrag();
+		const siblings = [...event.currentTarget.children];
+		const before = siblings.find((element) => {
+			const rect = element.getBoundingClientRect();
+			return event.clientY < rect.top + rect.height / 2;
+		});
+		target = { lane, col, before: before?.dataset.key };
 	}
 
 	function endDrag() {
 		dragging = null;
-		dropTarget = null;
+		target = null;
 	}
 
-	function select(next) {
-		mode = next;
-		menuOpen = false;
+	function drop(event) {
+		if (!dragging || !target) return;
+		event.preventDefault();
+		if (dragging.key !== target.before) {
+			const remaining = cards.filter((card) => card !== dragging);
+			dragging[mode] = target.lane;
+			dragging.epic = target.col;
+			const index = target.before ? remaining.findIndex((card) => card.key === target.before) : remaining.length;
+			remaining.splice(index, 0, dragging);
+			cards = remaining;
+		}
+		endDrag();
+	}
+
+	async function edit(card) {
+		draft = { ...card };
+		await tick();
+		dialog.showModal();
+	}
+
+	async function save(event) {
+		event.preventDefault();
+		const card = cards.find((item) => item.key === draft.key);
+		Object.assign(card, draft);
+		dialog.close();
+		await tick();
+		board.querySelector(`[data-key="${card.key}"]`)?.focus();
 	}
 </script>
 
-{#snippet typeIcon(type)}
-	{#if type === 'epic'}
-		<svg class="type-icon epic" viewBox="0 0 16 16" aria-hidden="true">
-			<rect class="tile" width="16" height="16" rx="3" />
-			<path class="glyph" d="M9.7 2.9 4.7 9.2h2.7l-.9 4.1 5-6.4H8.9l.8-4Z" />
-		</svg>
-	{:else if type === 'story'}
-		<svg class="type-icon story" viewBox="0 0 16 16" aria-hidden="true">
-			<rect class="tile" width="16" height="16" rx="3" />
-			<path class="glyph" d="M5.1 3.9h5.8v8.4L8 10.2l-2.9 2.1V3.9Z" />
-		</svg>
-	{:else if type === 'bug'}
-		<svg class="type-icon bug" viewBox="0 0 16 16" aria-hidden="true">
-			<rect class="tile" width="16" height="16" rx="3" />
-			<circle class="glyph" cx="8" cy="8" r="2.7" />
-		</svg>
-	{:else}
-		<svg class="type-icon task" viewBox="0 0 16 16" aria-hidden="true">
-			<rect class="tile" width="16" height="16" rx="3" />
-			<path
-				class="glyph-stroke"
-				d="M4.6 8.3 6.9 10.6l4.5-4.9"
-				stroke-width="1.8"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-			/>
-		</svg>
-	{/if}
-{/snippet}
-
-{#snippet card(item, lane, col, index)}
-	<article
-		class="card story-card"
-		class:is-dragging={dragging?.lane === lane && dragging?.col === col && dragging?.index === index}
-		role="listitem"
-		draggable="true"
-		ondragstart={(event) => startDrag(event, lane, col, index)}
-		ondragend={endDrag}
-	>
-		<div class="card-head">
-			<p>{item.title}</p>
-			<svg class="dots" viewBox="0 0 4 16" aria-hidden="true">
-				<circle cx="2" cy="4" r="1.4" /><circle cx="2" cy="8" r="1.4" /><circle cx="2" cy="12" r="1.4" />
-			</svg>
+<section class="demo product-frame" aria-label="Interactive Story Maps for Jira example">
+	<div class="browser" aria-hidden="true">
+		<span class="lights"></span>
+		<span class="inline-flex items-center gap-2"><LockKeyhole size={12} /> Story Maps for Jira</span>
+	</div>
+	<div class="toolbar">
+		<div class="flex items-center gap-3">
+			<span class="grid size-9 place-items-center rounded bg-blue-100 text-blue-800"><ShoppingBag size={21} /></span>
+			<div>
+				<p class="text-xs font-medium text-[#1558bc]">Online store</p>
+				<p class="text-xl font-semibold leading-tight">User story map</p>
+			</div>
 		</div>
-		<div class="card-meta">
-			{@render typeIcon(item.type)}
-			<span class="key">{item.key}</span>
-			{#if item.priority}
-				<svg class="priority" viewBox="0 0 12 12" aria-hidden="true">
-					<path d="M2 4.4h8M2 7.6h8" stroke-width="1.8" stroke-linecap="round" />
-				</svg>
-			{/if}
-			<span class="meta-spacer"></span>
-			{#if item.est}<span class="estimate">{item.est}</span>{/if}
-			<span class="status {item.status}"></span>
+		<p class="hint"><MousePointer2 size={15} /> Drag a story or select it to edit</p>
+		<div class="views" role="group" aria-label="Swimlanes">
+			<button type="button" aria-pressed={mode === 'sprint'} onclick={() => mode = 'sprint'}>
+				<CalendarDays size={16} /> Sprints
+			</button>
+			<button type="button" aria-pressed={mode === 'release'} onclick={() => mode = 'release'}>
+				<Package size={16} /> Releases
+			</button>
 		</div>
-	</article>
-{/snippet}
-
-<div class="demo-frame" aria-label="Preview of the Story Maps for Jira board">
-	<div class="browser-bar">
-		<div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
-		<div class="browser-address">Story Maps for Jira</div>
 	</div>
 
-	<div class="app">
-		<header class="app-header">
-			<div class="titles">
-				<span class="breadcrumb">Story Map Demo</span>
-				<p class="map-title">User Story Map</p>
-			</div>
-
-			<div class="actions">
-				<button class="icon-button" type="button" aria-label="Collapse all">
-					<svg viewBox="0 0 16 16" aria-hidden="true">
-						<path
-							d="M6.6 9.4 2.6 13.4M6.6 9.4H3.9M6.6 9.4v2.7M9.4 6.6l4-4M9.4 6.6h2.7M9.4 6.6V3.9"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="1.4"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-						/>
-					</svg>
-				</button>
-				<span class="divider" aria-hidden="true"></span>
-
-				<button class="primary-button" type="button">
-					<svg viewBox="0 0 16 16" aria-hidden="true">
-						<path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-					</svg>
-					Add
-				</button>
-
-				<button class="pill-button hide-tiny" type="button">
-					<svg viewBox="0 0 16 16" aria-hidden="true">
-						<path
-							d="M2.5 4.5h11M4.5 8h7M6.5 11.5h3"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="1.5"
-							stroke-linecap="round"
-						/>
-					</svg>
-					Filters
-				</button>
-
-				<button class="text-button hide-small" type="button">Backlog</button>
-
-				<div class="menu-anchor">
-					<button
-						class="pill-button"
-						type="button"
-						aria-haspopup="menu"
-						aria-expanded={menuOpen}
-						onclick={() => (menuOpen = !menuOpen)}
-					>
-						Swimlanes
-						<svg class="chevron" class:flip={menuOpen} viewBox="0 0 16 16" aria-hidden="true">
-							<path d="m4 6.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-						</svg>
-					</button>
-
-					{#if menuOpen}
-						<div class="menu" role="menu">
-							<button role="menuitemradio" aria-checked={mode === 'sprint'} type="button" onclick={() => select('sprint')}>
-								<span class="check">{mode === 'sprint' ? '✓' : ''}</span> Sprints
-							</button>
-							<button role="menuitemradio" aria-checked={mode === 'release'} type="button" onclick={() => select('release')}>
-								<span class="check">{mode === 'release' ? '✓' : ''}</span> Releases
-							</button>
-						</div>
-					{/if}
-				</div>
-
-				<span class="divider hide-small" aria-hidden="true"></span>
-
-				<button class="icon-button hide-small" type="button" aria-label="Layers">
-					<svg viewBox="0 0 16 16" aria-hidden="true">
-						<path
-							d="M8 2.2 14.2 5.6 8 9 1.8 5.6 8 2.2ZM2.6 8.6 8 11.6l5.4-3M2.6 11.4 8 14.4l5.4-3"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="1.3"
-							stroke-linejoin="round"
-						/>
-					</svg>
-				</button>
-				<button class="icon-button" type="button" aria-label="More options">
-					<svg viewBox="0 0 16 16" aria-hidden="true">
-						<circle cx="3.4" cy="8" r="1.5" /><circle cx="8" cy="8" r="1.5" /><circle cx="12.6" cy="8" r="1.5" />
-					</svg>
-				</button>
-			</div>
-		</header>
-
-		{#if menuOpen}
-			<button class="menu-backdrop" type="button" aria-label="Close menu" onclick={() => (menuOpen = false)}></button>
-		{/if}
-
-		<div class="board-wrap">
-			<div class="board">
-				<div class="row">
-					{#each activities as activity}
-						<article class="card activity">
-							<div class="card-head">
-								<p>{activity.title}</p>
-								<svg class="dots" viewBox="0 0 4 16" aria-hidden="true">
-									<circle cx="2" cy="4" r="1.4" /><circle cx="2" cy="8" r="1.4" /><circle cx="2" cy="12" r="1.4" />
-								</svg>
-							</div>
-							<div class="card-meta">
-								{@render typeIcon('epic')}
-								<span class="key">{activity.key}</span>
-								<span class="meta-spacer"></span>
-								<span class="status neutral"></span>
-							</div>
-						</article>
-					{/each}
-				</div>
-
-				{#each board.lanes as lane, laneIndex}
-					{@const totals = laneTotals(lane)}
-					<div class="lane-header">
-						<svg class="lane-collapse" viewBox="0 0 16 16" aria-hidden="true">
-							<path
-								d="M6.6 9.4 2.6 13.4M6.6 9.4H3.9M6.6 9.4v2.7M9.4 6.6l4-4M9.4 6.6h2.7M9.4 6.6V3.9"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.4"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-							/>
-						</svg>
-						<span class="lane-name">{lane.name}</span>
-						{#if lane.action}
-							<button class="lane-action" type="button">{lane.action}</button>
-						{/if}
-						{#if lane.meta}
-							<span class="lane-meta">{lane.meta}</span>
-						{/if}
-						<span class="counts" aria-label="Story points by status">
-							<i class="count todo">{totals.todo}</i>
-							<i class="count progress">{totals.progress}</i>
-							<i class="count done">{totals.done}</i>
-						</span>
-					</div>
-
-					<div class="row lane-row">
-						{#each lane.columns as column, colIndex}
-							<div
-								class="cell"
-								class:drop-active={dropTarget?.lane === laneIndex && dropTarget?.col === colIndex}
-								role="list"
-								aria-label={`${lane.name}, ${activities[colIndex].title}`}
-								ondragover={(event) => dragOverCell(event, laneIndex, colIndex)}
-								ondragleave={(event) => leaveCell(event, laneIndex, colIndex)}
-								ondrop={(event) => dropOnCell(event, laneIndex, colIndex)}
-							>
-								{#each column as item, index (item.key)}
-									{@render card(item, laneIndex, colIndex, index)}
-								{/each}
-								{#if dropTarget?.lane === laneIndex && dropTarget?.col === colIndex}
-									<div class="drop-line" style="top: {dropTarget.offset}px"></div>
-								{/if}
-							</div>
-						{/each}
+	<p class="scroll-hint"><ArrowLeftRight size={14} /> Scroll across or select a story to edit</p>
+	<div class="board-wrap" bind:this={board}>
+		<div class="board">
+			<div class="row">
+				{#each epics as epic}
+					<div class="card epic" style:border-top-color={epic.color}>
+						<strong>{epic.title}</strong>
+						<div class="meta"><IssueKey issue={epic} epic /></div>
 					</div>
 				{/each}
 			</div>
+			{#each rows as row, lane}
+				<div class="lane-header">
+					<Layers size={16} />
+					<strong>{row.name}</strong>
+					{#if mode === 'sprint' && lane === 0}
+						<span class="rounded bg-blue-100 px-1.5 py-0.5 text-xs font-semibold text-blue-900">Active</span>
+					{/if}
+					<div class="ml-1 flex gap-1">
+						{#each row.totals as total, index}
+							<span class="count" data-status={statuses[index]} title="{statuses[index]}: {total} story points">
+								<span class="sr-only">{statuses[index]} story points: </span>{total}
+							</span>
+						{/each}
+					</div>
+				</div>
+				<div class="row">
+					{#each row.columns as column, col}
+						{@const active = target?.lane === lane && target?.col === col}
+						<div
+							class="cell" class:active class:append={active && !target.before}
+							role="group" aria-label="{row.name}, {epics[col].title}"
+							ondragover={(event) => dragOver(event, lane, col)}
+							ondragleave={(event) => {
+								if (active && !event.currentTarget.contains(event.relatedTarget)) target = null;
+							}}
+							ondrop={drop}
+						>
+							{#each column as card (card.key)}
+								<button
+									type="button" class="card story" data-key={card.key}
+									class:dragging={dragging === card} class:before={target?.before === card.key}
+									draggable="true" ondragstart={(event) => startDrag(event, card)} ondragend={endDrag}
+									aria-haspopup="dialog" onclick={() => edit(card)}
+								>
+									<span class="flex items-start justify-between gap-1">
+										{card.title} <Ellipsis size={16} class="shrink-0 text-slate-500" />
+									</span>
+									<span class="meta">
+										<IssueKey issue={card} />
+										<span class="avatar" data-owner={card.owner}>{card.owner}</span>
+										<span class="estimate">{card.points}<span class="sr-only"> story points</span></span>
+										<span class="status" data-status={card.status} title={card.status}><span class="sr-only">{card.status}</span></span>
+									</span>
+								</button>
+							{/each}
+						</div>
+					{/each}
+				</div>
+			{/each}
 		</div>
 	</div>
-</div>
+</section>
+
+<dialog bind:this={dialog} aria-labelledby="issue-title" class="m-auto w-[min(24rem,92vw)] rounded-xl p-6 text-[#172b4d] shadow-xl backdrop:bg-slate-950/40">
+	{#if draft}
+		<form onsubmit={save}>
+			<div class="text-sm"><IssueKey issue={draft} /></div>
+			<h2 class="mb-5 mt-1 text-2xl font-bold" id="issue-title">{draft.title}</h2>
+			<label>Epic
+				<select bind:value={draft.epic}>
+					{#each epics as epic, i}<option value={i}>{epic.title}</option>{/each}
+				</select>
+			</label>
+			<label>Sprint
+				<select bind:value={draft.sprint}>
+					{#each lanes.sprint as name, i}<option value={i}>{name}</option>{/each}
+				</select>
+			</label>
+			<label>Fix version
+				<select bind:value={draft.release}>
+					{#each lanes.release as name, i}<option value={i}>{name}</option>{/each}
+				</select>
+			</label>
+			<div class="mt-6 flex justify-end gap-4 text-sm font-semibold">
+				<button type="button" onclick={() => dialog.close()}>Cancel</button>
+				<button type="submit" class="rounded bg-blue-700 px-4 py-2 text-white hover:bg-blue-800">Update demo</button>
+			</div>
+		</form>
+	{/if}
+</dialog>
 
 <style>
-	/*
-	 * The mockup renders Jira's light UI inside a dark marketing page, so it
-	 * carries its own token layer rather than inheriting the site's tokens.
-	 * Values track the Atlassian Design System light theme.
-	 */
-	.demo-frame {
-		--jira-surface: #ffffff;
-		--jira-surface-sunken: #f7f8f9;
-		--jira-surface-chrome: #f1f2f4;
-
-		--jira-text: #172b4d;
-		--jira-text-subtle: #44546f;
-		--jira-text-subtlest: #626f86;
-		--jira-text-inverse: #ffffff;
-		--jira-link: #0c66e4;
-
-		--jira-border: rgba(9, 30, 66, 0.14);
-		--jira-border-subtle: rgba(9, 30, 66, 0.09);
-
-		--jira-brand-bold: #0c66e4;
-		--jira-brand-bold-hovered: #0055cc;
-		--jira-brand-bold-pressed: #09326c;
-
-		--jira-neutral: rgba(9, 30, 66, 0.06);
-		--jira-neutral-hovered: rgba(9, 30, 66, 0.14);
-		--jira-neutral-pressed: rgba(9, 30, 66, 0.21);
-
-		--jira-selected: #e9f2ff;
-		--jira-selected-border: #0c66e4;
-
-		--jira-status-todo: #44546f;
-		--jira-status-progress: #f5cd47;
-		--jira-status-done: #22a06b;
-		--jira-status-none: #dcdfe4;
-
-		--jira-type-epic: #8270db;
-		--jira-type-story: #4bad4e;
-		--jira-type-task: #2684ff;
-		--jira-type-bug: #e5493a;
-		--jira-priority-medium: #e9832a;
-
-		--jira-shadow-raised: 0 1px 1px rgba(9, 30, 66, 0.2), 0 0 1px rgba(9, 30, 66, 0.14);
-		--jira-shadow-overlay: 0 4px 12px rgba(9, 30, 66, 0.24);
-
+	.demo {
 		container-type: inline-size;
-		width: 100%;
-		min-width: 0;
-		overflow: hidden;
-		border: 1px solid rgba(255, 255, 255, 0.18);
-		border-radius: 0.375rem;
-		background: var(--jira-surface);
-		box-shadow: 0 30px 80px rgba(2, 15, 39, 0.36);
-		color: var(--jira-text);
-		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-	}
-
-	.browser-bar {
-		position: relative;
-		display: flex;
-		align-items: center;
-		gap: 18px;
-		height: 34px;
-		padding: 0 13px;
-		border-bottom: 1px solid var(--jira-border);
-		background: var(--jira-surface-chrome);
-		font-size: 11px;
-	}
-
-	.traffic-lights { display: flex; gap: 5px; }
-	.traffic-lights span { width: 8px; height: 8px; border-radius: 50%; background: #ff5f57; }
-	.traffic-lights span:nth-child(2) { background: #febc2e; }
-	.traffic-lights span:nth-child(3) { background: #28c840; }
-
-	/* Out of flow so it centres on the bar, not on the space left of the lights. */
-	.browser-address {
-		position: absolute;
-		left: 50%;
-		width: min(330px, 58%);
-		transform: translateX(-50%);
-		overflow: hidden;
-		border: 1px solid var(--jira-border);
-		border-radius: 5px;
-		background: var(--jira-surface);
-		padding: 4px 12px;
-		color: var(--jira-text-subtlest);
-		text-align: center;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	/* Everything below scales with the frame width. */
-	.app {
-		position: relative;
-		min-width: 0;
-		background: var(--jira-surface);
-		font-size: clamp(8px, 1.06cqw, 11px);
-	}
-
-	.app-header {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1em;
-		padding: 1.15em 1.4em;
-		border-bottom: 1px solid var(--jira-border-subtle);
-		background: var(--jira-surface);
-	}
-
-	.breadcrumb { display: block; color: var(--jira-link); font-size: 1em; font-weight: 500; }
-	.titles .map-title {
-		margin: 0.25em 0 0;
-		color: var(--jira-text);
-		font-size: 2.55em;
-		font-weight: 700;
-		letter-spacing: -0.01em;
-		line-height: 1.1;
-		white-space: nowrap;
-	}
-
-	.actions { display: flex; flex: none; align-items: center; gap: 0.55em; }
-
-	/* :where() keeps the reset at zero specificity so the variants below win. */
-	:where(.actions button) {
-		border: 0;
-		border-radius: 0.35em;
-		background: transparent;
-		color: var(--jira-text-subtle);
-		font: inherit;
-		font-size: 1.25em;
-		font-weight: 500;
-	}
-	:where(.actions svg) { width: 1.25em; height: 1.25em; fill: currentColor; }
-
-	.icon-button { display: grid; width: 2.1em; height: 2.1em; place-items: center; color: var(--jira-text-subtlest); }
-	.icon-button:hover { background: var(--jira-neutral); }
-	.icon-button:active { background: var(--jira-neutral-hovered); }
-	.divider { width: 1px; height: 1.9em; background: var(--jira-border); }
-
-	.primary-button {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35em;
-		padding: 0.5em 0.85em;
-		background: var(--jira-brand-bold);
-		color: var(--jira-text-inverse);
-		font-weight: 600;
-	}
-	.primary-button:hover { background: var(--jira-brand-bold-hovered); }
-	.primary-button:active { background: var(--jira-brand-bold-pressed); }
-	.primary-button svg { fill: none; }
-
-	.pill-button {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35em;
-		padding: 0.5em 0.75em;
-		background: var(--jira-neutral);
-		color: var(--jira-text-subtle);
-	}
-	.pill-button:hover { background: var(--jira-neutral-hovered); }
-	.pill-button:active { background: var(--jira-neutral-pressed); }
-	.pill-button svg { fill: none; }
-
-	.text-button { padding: 0.5em 0.6em; }
-	.text-button:hover { background: var(--jira-neutral); }
-	.text-button:active { background: var(--jira-neutral-hovered); }
-
-	.chevron { transition: transform 0.15s ease; }
-	.chevron.flip { transform: rotate(180deg); }
-
-	.menu-anchor { position: relative; }
-	.menu {
-		position: absolute;
-		right: 0;
-		top: calc(100% + 0.4em);
-		z-index: 3;
-		min-width: 11em;
-		overflow: hidden;
-		border-radius: 0.4em;
-		background: var(--jira-surface);
-		padding: 0.35em 0;
-		box-shadow: var(--jira-shadow-overlay);
-	}
-	.menu button {
-		display: flex;
-		width: 100%;
-		align-items: center;
-		gap: 0.5em;
-		border-radius: 0;
-		padding: 0.55em 0.9em;
+		color: #172b4d;
+		font-size: 0.875rem;
+		line-height: 1.4;
 		text-align: left;
 	}
-	.menu button:hover { background: var(--jira-neutral); }
-	.menu .check { width: 1em; color: var(--jira-link); font-weight: 700; }
-
-	.menu-backdrop { position: absolute; inset: 0; z-index: 2; border: 0; background: transparent; }
-
-	.board-wrap { width: 100%; min-width: 0; overflow: hidden; background: var(--jira-surface-sunken); }
-	.board { min-width: 56em; padding: 1.2em 1.3em 1.6em; }
-
-	.row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75em; }
-
-	.card {
-		overflow: hidden;
-		border: 1px solid var(--jira-border-subtle);
-		border-radius: 0.35em;
-		background: var(--jira-surface);
-		padding: 0.75em 0.8em 0.65em;
-		box-shadow: var(--jira-shadow-raised);
-	}
-
-	.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.4em; }
-	.card-head p { margin: 0; color: var(--jira-text); font-size: 1.3em; font-weight: 400; line-height: 1.3; }
-	.dots { flex: none; width: 0.35em; height: 1.4em; fill: var(--jira-text-subtlest); }
-
-	.card-meta { display: flex; align-items: center; gap: 0.4em; margin-top: 0.7em; }
-	.key { color: var(--jira-link); font-size: 1.25em; font-weight: 400; white-space: nowrap; }
-	.meta-spacer { flex: 1; }
-	.estimate {
-		border-radius: 0.25em;
-		background: var(--jira-neutral);
-		padding: 0.15em 0.5em;
-		color: var(--jira-text-subtle);
-		font-size: 1.1em;
-		font-weight: 600;
-	}
-
-	.type-icon { flex: none; width: 1.45em; height: 1.45em; }
-	.type-icon .glyph { fill: var(--jira-text-inverse); }
-	.type-icon .glyph-stroke { fill: none; stroke: var(--jira-text-inverse); }
-	.type-icon.epic .tile { fill: var(--jira-type-epic); }
-	.type-icon.story .tile { fill: var(--jira-type-story); }
-	.type-icon.task .tile { fill: var(--jira-type-task); }
-	.type-icon.bug .tile { fill: var(--jira-type-bug); }
-
-	.priority { width: 1.2em; height: 1.2em; fill: none; stroke: var(--jira-priority-medium); }
-
-	.status { flex: none; width: 1.5em; height: 1.5em; border-radius: 0.2em; background: var(--jira-status-todo); }
-	.status.progress { background: var(--jira-status-progress); }
-	.status.done { background: var(--jira-status-done); }
-	.status.neutral { background: var(--jira-status-none); }
-
-	.activity .card-head p { font-weight: 500; }
-
-	.lane-header { display: flex; align-items: center; gap: 0.7em; padding: 1.5em 0 0.9em; }
-	.lane-collapse { width: 1.3em; height: 1.3em; color: var(--jira-text-subtlest); }
-	.lane-name { color: var(--jira-text); font-size: 1.4em; font-weight: 500; white-space: nowrap; }
-	.lane-action {
-		border: 0;
-		border-radius: 0.35em;
-		background: var(--jira-brand-bold);
-		padding: 0.45em 0.8em;
-		color: var(--jira-text-inverse);
-		font: inherit;
-		font-size: 1.25em;
-		font-weight: 600;
-	}
-	.lane-action:hover { background: var(--jira-brand-bold-hovered); }
-	.lane-action:active { background: var(--jira-brand-bold-pressed); }
-	.lane-meta { color: var(--jira-text-subtlest); font-size: 1.2em; }
-
-	.counts { display: flex; gap: 0.35em; }
-	.count {
-		display: grid;
-		min-width: 1.9em;
-		height: 1.9em;
-		place-items: center;
-		border-radius: 0.25em;
-		padding: 0 0.35em;
-		font-size: 1.15em;
-		font-style: normal;
-		font-weight: 600;
-	}
-	.count.todo { background: var(--jira-status-todo); color: var(--jira-text-inverse); }
-	.count.progress { background: var(--jira-status-progress); color: var(--jira-text); }
-	.count.done { background: var(--jira-status-done); color: var(--jira-text-inverse); }
-
-	.lane-row .cell {
+	.browser {
 		position: relative;
 		display: flex;
-		min-height: 9em;
+		justify-content: center;
+		padding: 0.55rem;
+		background: #f1f3f6;
+		border-bottom: 1px solid #e1e5eb;
+		color: #505f79;
+		font-size: 0.75rem;
+	}
+	.lights {
+		position: absolute;
+		inset: 50% auto auto 1rem;
+		transform: translateY(-50%);
+		width: 0.625rem;
+		height: 0.625rem;
+		border-radius: 50%;
+		background: #ff6259;
+		box-shadow: 1rem 0 #ffbd40, 2rem 0 #32c84a;
+	}
+	.toolbar, .views, .views button, .hint, .meta, .lane-header {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+	}
+	.toolbar {
+		padding: 1rem 1.25rem;
+		justify-content: space-between;
+		border-bottom: 1px solid #e1e5eb;
+	}
+	.hint { margin-left: auto; margin-right: 0.75rem; color: #44546f; font-size: 0.8125rem; }
+	.views { border-radius: 5px; background: #f1f3f6; gap: 0.125rem; padding: 0.2rem; }
+	.views button { padding: 0.5rem 0.8rem; border-radius: 4px; font-weight: 600; justify-content: center; }
+	.views button:hover { background: #dce5f3; }
+	.views button[aria-pressed="true"] { background: #0c66e4; color: white; }
+	.scroll-hint { display: none; }
+	.board-wrap { position: relative; overflow-x: auto; background: #f7f8fa; }
+	.board { min-width: 57rem; padding: 1.25rem; }
+	.row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.625rem; }
+	.card {
+		display: flex;
 		flex-direction: column;
-		gap: 0.3em;
-		border-radius: 0.25em;
-		background: var(--jira-neutral);
-		transition: background 0.12s ease;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 0.75rem;
+		background: white;
+		border-radius: 5px;
+		box-shadow: 0 1px 2px rgb(9 30 66 / 18%), 0 0 0 1px rgb(9 30 66 / 7%);
 	}
-
-	.lane-row .cell.drop-active { background: var(--jira-selected); }
-
-	/* Cards are opaque and fill the cell, so both cues are painted over them. */
-	.lane-row .cell.drop-active::after {
-		content: '';
-		position: absolute;
-		z-index: 1;
-		border: 1px solid var(--jira-selected-border);
-		border-radius: 0.25em;
-		inset: 0;
-		pointer-events: none;
+	.epic { border-top: 4px solid; }
+	strong { font-weight: 600; font-size: 0.9375rem; }
+	.meta { font-size: 0.75rem; gap: 0.4rem; }
+	.avatar {
+		border-radius: 50%;
+		margin-left: auto;
+		padding: 0.3rem;
+		line-height: 1.25;
+		text-align: center;
+		font-size: 0.625rem;
+		font-weight: 600;
+		background: #cce0ff;
 	}
-
-	/* Absolutely positioned so showing it never shifts the cards it measures. */
-	.drop-line {
-		position: absolute;
-		z-index: 2;
-		right: 0;
-		left: 0;
-		height: 2px;
-		border-radius: 1px;
-		background: var(--jira-selected-border);
-		pointer-events: none;
+	.avatar[data-owner="JS"] { background: #e7defc; }
+	.avatar[data-owner="NK"] { background: #ffedab; }
+	.estimate, .count {
+		padding: 0.125rem 0.35rem;
+		border-radius: 3px;
+		background: #ebedf0;
+		font-size: 0.75rem;
+		font-weight: 600;
 	}
-
-	.story-card { cursor: grab; user-select: none; }
-	.story-card:active { cursor: grabbing; }
-	.story-card.is-dragging { opacity: 0.4; }
-
-	@container (max-width: 640px) {
-		.hide-small { display: none; }
-		/* Below this width the board no longer fits, so fade the clipped edge. */
-		.board-wrap {
-			-webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
-			mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+	.status { width: 0.9rem; height: 0.9rem; border-radius: 3px; }
+	[data-status="To do"] { background: #44546f; color: white; }
+	[data-status="In progress"] { background: #f5cd47; }
+	[data-status="Done"] { background: #1f845a; color: white; }
+	.lane-header { position: sticky; left: 1rem; width: fit-content; padding: 1.25rem 0 0.7rem; }
+	.cell {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		border-radius: 5px;
+		background: #e9edf2;
+		min-height: 5rem;
+	}
+	.story { cursor: grab; text-align: left; font-weight: 500; scroll-margin: 6rem 1rem 1rem; }
+	.story:hover { background: #f0f6ff; }
+	.dragging { opacity: 0.45; }
+	.active { background: #cce0ff; outline: 1px dashed #0c66e4; }
+	.before { box-shadow: 0 -3px #0c66e4; }
+	.append { box-shadow: 0 3px #0c66e4; }
+	label { display: block; margin-top: 1rem; font-size: 0.875rem; font-weight: 600; }
+	select {
+		display: block;
+		width: 100%;
+		margin-top: 0.3rem;
+		border: 1px solid #8590a2;
+		border-radius: 4px;
+		padding: 0.55rem;
+		background: white;
+		font-weight: 400;
+	}
+	@container (max-width: 57rem) {
+		.hint { display: none; }
+		.scroll-hint {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.5rem;
+			padding-top: 0.75rem;
+			color: #44546f;
+			font-size: 0.75rem;
+			background: #f7f8fa;
 		}
+		.board { padding: 1rem; }
 	}
-
-	/* Phone widths: the header can no longer carry the full action bar. */
-	@container (max-width: 470px) {
-		.hide-tiny { display: none; }
-		.titles .map-title { font-size: 2.2em; }
+	@container (max-width: 30rem) {
+		.toolbar { flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem; }
+		.views button { flex: 1; }
+		.lights { width: 0.45rem; height: 0.45rem; box-shadow: 0.7rem 0 #ffbd40, 1.4rem 0 #32c84a; }
 	}
 </style>

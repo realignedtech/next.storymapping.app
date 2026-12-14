@@ -1,5 +1,5 @@
-<main class="max-w-4xl mx-auto pb-24 px-4">
-	<section class="prose prose-lg max-w-none prose-headings:text-gray-800 prose-p:text-gray-700 prose-p:leading-relaxed prose-li:text-gray-700 prose-a:text-blue-600 hover:prose-a:text-blue-500">
+<main class="max-w-4xl">
+	<section class="prose site-prose">
 		<p>Protecting your personal data is very important to us. This is why we believe in the principle of
 			data avoidance. All information on our web site is available to you without the need to provide
 			any personal data. Only if you require assistance and open a support ticket or book a screen

@@ -1,4 +1,6 @@
 <script>
+	import PageHero from './PageHero.svelte';
+
 	let { status = 404 } = $props();
 
 	let title = $derived(status === 404 ? 'This page is off the map' : 'Something went wrong');
@@ -33,27 +35,22 @@
 </script>
 
 <main class="bg-[var(--bg-base)] text-[var(--text-primary)]">
-	<section class="realigned-band border-b border-[var(--border-subtle)]">
-		<div class="mx-auto flex max-w-3xl flex-col items-center px-4 py-20 text-center sm:px-6 sm:py-28 lg:px-8">
-			<p class="text-sm font-bold uppercase tracking-[0.2em] text-[var(--accent-cyan)]">Error {status}</p>
-			<h1 class="mt-4 text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl">{title}</h1>
-			<p class="mt-5 max-w-xl text-lg leading-relaxed text-[var(--text-secondary)]">{description}</p>
-			<div class="mt-9 flex flex-col gap-4 sm:flex-row">
-				<a href="/" class="realigned-primary-button">Back to the homepage</a>
-				<a href="/docs" class="realigned-secondary-button">Browse the documentation</a>
-			</div>
+	<PageHero id="error-title" eyebrow="Error {status}" {title} {description}>
+		<div class="flex flex-col justify-center gap-3 sm:flex-row">
+			<a href="/" class="realigned-primary-button">Back to the homepage</a>
+			<a href="/docs" class="realigned-secondary-button">Browse the documentation</a>
 		</div>
-	</section>
+	</PageHero>
 
-	<section aria-labelledby="notfound-destinations" class="py-16 sm:py-20">
-		<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-			<h2 id="notfound-destinations" class="text-sm font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">Popular destinations</h2>
+	<section aria-labelledby="notfound-destinations" class="site-section realigned-band">
+		<div class="site-container">
+			<h2 id="notfound-destinations" class="section-title">Popular destinations</h2>
 			<div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 				{#each destinations as destination}
-					<a href={destination.href} class="realigned-card group flex h-full flex-col rounded-xl p-6 transition-transform hover:-translate-y-1">
-						<h3 class="text-lg font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)]">{destination.title}</h3>
+					<a href={destination.href} class="realigned-card interactive-card flex h-full flex-col p-6">
+						<h3 class="text-xl font-bold tracking-tight">{destination.title}</h3>
 						<p class="mt-2 flex-1 text-sm leading-6 text-[var(--text-secondary)]">{destination.text}</p>
-						<span class="mt-4 text-sm font-semibold text-[var(--accent-cyan)]">Open <span aria-hidden="true">→</span></span>
+						<span class="text-link mt-4">Open <span aria-hidden="true">→</span></span>
 					</a>
 				{/each}
 			</div>

@@ -38,7 +38,7 @@
 <div class="docs-sidebar">
 	<div class="mb-5 flex items-center justify-between gap-3">
 		<div>
-			<p class="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">Browse</p>
+			<p class="section-label">Browse</p>
 			<h2 class="mt-1 text-base font-semibold text-[var(--text-primary)]">Documentation</h2>
 		</div>
 		<span class="rounded-full border border-[#0369a1]/20 bg-[var(--action-soft)] px-2.5 py-1 text-[0.68rem] font-semibold text-[var(--accent-cyan)]">
@@ -57,7 +57,7 @@
 	<nav aria-label="Documentation pages" class="mt-5 space-y-1">
 		{#each filteredNavigation as item}
 			<div>
-				<a href={itemHref(item)} onclick={onnavigate} class:active={currentRoute === item.link} class="nav-row" data-umami-event="docs_journey" data-umami-event-destination={itemHref(item)} data-umami-event-source-page={sourcePage} data-umami-event-placement="docs_sidebar">
+				<a href={itemHref(item)} onclick={onnavigate} class:active={currentRoute === item.link} class="reading-nav-link" data-umami-event="docs_journey" data-umami-event-destination={itemHref(item)} data-umami-event-source-page={sourcePage} data-umami-event-placement="docs_sidebar">
 					<span>{item.title}</span>
 					{#if item.children}
 						<svg class:rotate-90={active === item.link || query} class="h-3.5 w-3.5 flex-none transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -77,7 +77,7 @@
 								data-umami-event-source-page={sourcePage}
 								data-umami-event-placement="docs_sidebar"
 								class:active={currentRoute === `${item.link}${child.link}`}
-								class="child-row"
+								class="reading-nav-link py-2 text-[0.8125rem]"
 							>{child.title}</a>
 						{/each}
 					</div>
@@ -95,16 +95,16 @@
 		align-items: center;
 		gap: 0.65rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 0.375rem;
-		background: var(--bg-elevated);
+		border-radius: 0.25rem;
+		background: var(--bg-surface);
 		padding: 0.65rem 0.75rem;
 		color: var(--text-muted);
 		transition: border-color 160ms ease, background 160ms ease;
 	}
 
 	.search-field:focus-within {
-		border-color: rgba(3, 105, 161, 0.55);
-		background: var(--bg-surface);
+		border-color: var(--accent-cyan);
+		box-shadow: 0 0 0 1px var(--accent-cyan);
 	}
 
 	.search-field input {
@@ -114,29 +114,9 @@
 		outline: 0;
 		background: transparent;
 		color: var(--text-primary);
-		font-size: 0.84rem;
+		font-size: 0.875rem;
 	}
 
 	.search-field input::placeholder { color: var(--text-muted); }
 
-	.nav-row,
-	.child-row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem;
-		padding: 0.58rem 0.7rem;
-		color: var(--text-secondary);
-		font-size: 0.84rem;
-		font-weight: 500;
-		line-height: 1.35;
-		transition: background 160ms ease, color 160ms ease;
-	}
-
-	.nav-row:hover,
-	.child-row:hover { background: var(--bg-surface-hover); color: var(--text-primary); }
-	.nav-row.active,
-	.child-row.active { background: var(--action-soft); color: var(--accent-cyan); }
-	.nav-row.active { box-shadow: inset 2px 0 var(--accent-sky-soft); }
-	.child-row { padding-block: 0.46rem; font-size: 0.79rem; }
 </style>

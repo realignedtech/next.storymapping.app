@@ -30,21 +30,21 @@
 
 <svelte:window onkeydown={(event) => event.key === 'Escape' && closePopover()} />
 
-<nav aria-label="Main Navigation" class="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-white/85 backdrop-blur-sm">
-	<div class="mx-auto px-4 transition-[max-width] duration-300 ease-in-out sm:px-6 lg:px-8 {wide ? 'max-w-[90rem]' : 'max-w-7xl'}">
+<nav aria-label="Main Navigation" class="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-white shadow-[0_8px_24px_-20px_rgba(15,23,42,0.35)]">
+	<div class="site-container {wide ? 'max-w-[90rem]' : ''}">
 		<div class="flex h-20 items-center justify-between">
 		<!-- Left: Logo + App title -->
 		<div class="flex min-w-0 items-center gap-3">
-			<a href="/" aria-label="Back to homepage" class="flex-shrink-0">
-				<img alt="Realigned Logo" width="119" height="34" src="/Realigned-ink.svg?v=2" class="h-[34px] w-auto" />
+			<a href="/" aria-label="Back to homepage" class="hidden flex-shrink-0 sm:block">
+				<img alt="Realigned Logo" width="119" height="34" src="/Realigned-ink.svg?v=2" class="h-[34px] w-auto lg:max-xl:h-7" />
 			</a>
 			<div class="hidden h-7 w-px bg-[var(--border-subtle)] sm:block"></div>
-			<a href="/" class="hidden sm:flex items-center gap-2 hover:no-underline">
-				<img src="/smFusedIcon.svg" width="28" height="28" alt="{title} Icon" class="h-7 w-7" />
+			<a href="/" class="flex items-center gap-2 whitespace-nowrap font-heading hover:no-underline">
+				<img src="/smFusedIcon.svg" width="28" height="28" alt="" class="h-7 w-7" />
 				{#if h1}
 					<h1 class="m-0 text-base font-semibold text-[var(--text-primary)]">{title} for Jira</h1>
 				{:else}
-					<span class="text-base font-semibold text-[var(--text-primary)]">{title} for Jira</span>
+					<span class="text-lg font-semibold text-[var(--text-primary)] lg:max-xl:text-base">{title} for Jira</span>
 				{/if}
 			</a>
 		</div>
@@ -70,26 +70,26 @@
 
 		<!-- Right: Nav links -->
 		<div class="hidden items-center lg:flex">
-			<ul class="list-reset flex items-center justify-end gap-7 xl:gap-8">
+			<ul class="flex items-center justify-end gap-5 whitespace-nowrap text-sm xl:gap-8">
 				<li>
-					<a class="inline-block py-2 text-base font-medium no-underline transition-colors duration-200 {highlight === 'Showcase' ? 'text-[var(--accent-cyan)] font-semibold' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}" href="/free-app">
+					<a class="inline-block py-2 transition-colors {highlight === 'Showcase' ? 'text-[var(--accent-cyan)] font-semibold' : 'font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}" href="/free-app">
 						Showcase
 					</a>
 				</li>
 				<li>
-					<a class="inline-block py-2 text-base font-medium no-underline transition-colors duration-200 {highlight === 'Documentation' ? 'text-[var(--accent-cyan)] font-semibold' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}" href="/docs" data-umami-event="docs_journey" data-umami-event-destination="/docs" data-umami-event-source-page={sourcePage} data-umami-event-placement="nav_desktop">
+					<a class="inline-block py-2 transition-colors {highlight === 'Documentation' ? 'text-[var(--accent-cyan)] font-semibold' : 'font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}" href="/docs" data-umami-event="docs_journey" data-umami-event-destination="/docs" data-umami-event-source-page={sourcePage} data-umami-event-placement="nav_desktop">
 						Documentation
 					</a>
 				</li>
 				<li>
-					<a class="inline-block py-2 text-base font-medium no-underline transition-colors duration-200 {highlight === 'Download' ? 'text-[var(--accent-cyan)] font-semibold' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}" href="/download" data-umami-event="download_click" data-umami-event-destination="/download" data-umami-event-source-page={sourcePage} data-umami-event-placement="nav_desktop">
+					<a class="inline-block py-2 transition-colors {highlight === 'Download' ? 'text-[var(--accent-cyan)] font-semibold' : 'font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}" href="/download" data-umami-event="download_click" data-umami-event-destination="/download" data-umami-event-source-page={sourcePage} data-umami-event-placement="nav_desktop">
 						Compare editions
 					</a>
 				</li>
 				<li>
 					<button
 						bind:this={buttonElement}
-						class="inline-flex items-center gap-1 border-none bg-transparent py-2 text-base font-medium text-[var(--text-secondary)] transition-colors duration-200 hover:text-[var(--text-primary)]"
+						class="inline-flex items-center gap-1 py-2 font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
 						aria-expanded={showAppsPopover}
 						aria-haspopup="true"
 						onclick={toggleAppsPopover}>
@@ -101,7 +101,7 @@
 					</button>
 				</li>
 				<li>
-					<a href={marketplaceLink || '/download'} target={marketplaceLink ? '_blank' : undefined} rel={marketplaceLink ? 'noreferrer' : undefined} data-umami-event={marketplaceLink ? 'marketplace_click' : 'download_click'} data-umami-event-product={marketplaceLink ? product : undefined} data-umami-event-listing-id={marketplaceLink ? listingId : undefined} data-umami-event-intent={marketplaceLink ? 'trial' : undefined} data-umami-event-destination={marketplaceLink ? undefined : '/download'} data-umami-event-source-page={sourcePage} data-umami-event-placement="nav_desktop" class="realigned-primary-button !rounded-md !px-5 !py-2.5 text-base">
+					<a href={marketplaceLink || '/download'} target={marketplaceLink ? '_blank' : undefined} rel={marketplaceLink ? 'noreferrer' : undefined} data-umami-event={marketplaceLink ? 'marketplace_click' : 'download_click'} data-umami-event-product={marketplaceLink ? product : undefined} data-umami-event-listing-id={marketplaceLink ? listingId : undefined} data-umami-event-intent={marketplaceLink ? 'trial' : undefined} data-umami-event-destination={marketplaceLink ? undefined : '/download'} data-umami-event-source-page={sourcePage} data-umami-event-placement="nav_desktop" class="realigned-primary-button py-2.5">
 						View on Marketplace
 					</a>
 				</li>
@@ -109,13 +109,13 @@
 		</div>
 		</div>
 
-			<div id="mobile-navigation" hidden={!open} class="border-t border-[var(--border-subtle)] py-4 lg:hidden">
+			<div id="mobile-navigation" hidden={!open} class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-[var(--border-subtle)] py-4 lg:hidden">
 				<div class="flex flex-col gap-1">
 					<a class="rounded-md px-2 py-2 text-base font-medium {highlight === 'Showcase' ? 'text-[var(--accent-cyan)] font-semibold' : 'text-[var(--text-secondary)]'}" href="/free-app" onclick={() => (open = false)}>Showcase</a>
 					<a class="rounded-md px-2 py-2 text-base font-medium {highlight === 'Documentation' ? 'text-[var(--accent-cyan)] font-semibold' : 'text-[var(--text-secondary)]'}" href="/docs" data-umami-event="docs_journey" data-umami-event-destination="/docs" data-umami-event-source-page={sourcePage} data-umami-event-placement="nav_mobile" onclick={() => (open = false)}>Documentation</a>
 					<a class="rounded-md px-2 py-2 text-base font-medium {highlight === 'Download' ? 'text-[var(--accent-cyan)] font-semibold' : 'text-[var(--text-secondary)]'}" href="/download" data-umami-event="download_click" data-umami-event-destination="/download" data-umami-event-source-page={sourcePage} data-umami-event-placement="nav_mobile" onclick={() => (open = false)}>Compare editions</a>
 					<a class="rounded-md px-2 py-2 text-base font-medium text-[var(--text-secondary)]" href="https://realigned.io?utm_source=storymapping_site" rel="noreferrer">All Realigned apps</a>
-					<a href={marketplaceLink || '/download'} target={marketplaceLink ? '_blank' : undefined} rel={marketplaceLink ? 'noreferrer' : undefined} data-umami-event={marketplaceLink ? 'marketplace_click' : 'download_click'} data-umami-event-product={marketplaceLink ? product : undefined} data-umami-event-listing-id={marketplaceLink ? listingId : undefined} data-umami-event-intent={marketplaceLink ? 'trial' : undefined} data-umami-event-destination={marketplaceLink ? undefined : '/download'} data-umami-event-source-page={sourcePage} data-umami-event-placement="nav_mobile" class="realigned-primary-button mt-3 self-start !rounded-md !px-5 !py-2.5 text-base">
+					<a href={marketplaceLink || '/download'} target={marketplaceLink ? '_blank' : undefined} rel={marketplaceLink ? 'noreferrer' : undefined} data-umami-event={marketplaceLink ? 'marketplace_click' : 'download_click'} data-umami-event-product={marketplaceLink ? product : undefined} data-umami-event-listing-id={marketplaceLink ? listingId : undefined} data-umami-event-intent={marketplaceLink ? 'trial' : undefined} data-umami-event-destination={marketplaceLink ? undefined : '/download'} data-umami-event-source-page={sourcePage} data-umami-event-placement="nav_mobile" class="realigned-primary-button mt-3 self-start py-2.5">
 						View on Marketplace
 					</a>
 				</div>

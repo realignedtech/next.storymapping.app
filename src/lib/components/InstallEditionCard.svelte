@@ -21,11 +21,11 @@
 	let intent = $derived('trial');
 </script>
 
-<article class:featured class="edition-card">
+<article class:featured class="realigned-card edition-card">
 	<div class="flex items-start justify-between gap-4">
 		<div>
-			<p class="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-cyan)]">{eyebrow}</p>
-			<h2 class="mt-3 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">{name}</h2>
+			<p class="section-label">{eyebrow}</p>
+			<h3 class="mt-3 text-2xl font-bold tracking-tight">{name}</h3>
 		</div>
 		<img src={iconSrc} width="48" height="48" alt={iconAlt} decoding="async" class="h-12 w-12 flex-none" />
 	</div>
@@ -43,7 +43,7 @@
 		{/each}
 	</ul>
 
-	<div class="mt-8 flex flex-col gap-3 sm:flex-row">
+	<div class="mt-8 flex flex-col items-start gap-4">
 		<a
 			href={marketplaceLink}
 			target="_blank"
@@ -54,10 +54,10 @@
 			data-umami-event-intent={intent}
 			data-umami-event-source-page={sourcePage}
 			data-umami-event-placement="edition_card"
-			class="{featured ? 'realigned-primary-button' : 'realigned-secondary-button'} flex-1 text-center"
+			class={featured ? 'realigned-primary-button' : 'realigned-secondary-button'}
 		>{marketplaceLabel}</a>
-		<a href={detailsHref} class="inline-flex items-center justify-center px-4 py-3 text-sm font-semibold text-[var(--accent-cyan)] transition hover:text-[var(--action-hover)]">
-			{detailsLabel}
+		<a href={detailsHref} class="text-link">
+			{detailsLabel} <span aria-hidden="true">→</span>
 		</a>
 	</div>
 </article>
@@ -67,16 +67,11 @@
 		display: flex;
 		height: 100%;
 		flex-direction: column;
-		border: 1px solid var(--border-subtle);
-		border-radius: 0.375rem;
-		background: var(--bg-surface);
 		padding: 2rem;
-		box-shadow: 0 20px 46px -34px rgba(3, 105, 161, 0.45);
 	}
 
 	.edition-card.featured {
-		border-color: rgba(3, 105, 161, 0.35);
-		background: linear-gradient(150deg, var(--action-soft), var(--bg-surface));
+		border-color: var(--accent-cyan);
 	}
 
 	.edition-card ul { flex: 1; }

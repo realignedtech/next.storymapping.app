@@ -1,5 +1,7 @@
-@import "@fontsource/outfit/latin-400.css";
-@import "@fontsource/outfit/latin-500.css";
+@import "@fontsource/geist-sans/latin-400.css";
+@import "@fontsource/geist-sans/latin-500.css";
+@import "@fontsource/geist-sans/latin-600.css";
+@import "@fontsource/geist-sans/latin-700.css";
 @import "@fontsource/outfit/latin-600.css";
 @import "@fontsource/outfit/latin-700.css";
 
@@ -10,15 +12,10 @@
 /*
  * Trade Winds — the shared clear-sky visual language adopted from the
  * windshift-website. A white canvas, sky-tinted surfaces, ink typography,
- * and one deep-water action blue. Weather (sky gradients and dot clouds)
+ * and one deep-water action blue. Weather (sky gradients and a dot grid)
  * lives in full-bleed hero bands; content zones stay flat and bordered.
  */
 :root {
-    --font-family-base: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --text-base: 12pt;
-    --letter-spacing: -0.011em;
-    --line-height: 1.6;
-
     /* Surfaces */
     --bg-base: #ffffff;
     --bg-surface: #ffffff;
@@ -34,7 +31,7 @@
     /* Typography */
     --text-primary: #102d4a;
     --text-secondary: #50677b;
-    --text-muted: #6e8295;
+    --text-muted: #536b80;
 
     /* Action + signal: pressed is Instrument Deep Blue, followed is the same
        hue. Sky remains for wayfinding accents on weather bands. Orange is
@@ -47,7 +44,7 @@
     --action-soft: #e0f3fc;
     --accent-orange: #f97316;
     --accent-gold: #f59e0b;
-    --conversion-hover: #ea580c;
+    --shadow-frame: 0 28px 70px -34px rgb(15 23 42 / 42%), 0 0 0 1px rgb(15 23 42 / 5%);
 
     /* Status */
     --status-success: #166534;
@@ -59,121 +56,374 @@
     color-scheme: light;
 }
 
-html,
-body {
-    padding: 0;
-    margin: 0;
-    font-size: var(--text-base);
-    font-family: var(--font-family-base);
-    letter-spacing: var(--letter-spacing);
-    line-height: var(--line-height);
-    background: var(--bg-base);
-    color: var(--text-primary);
-    min-height: 100vh;
+@layer base {
+    body {
+        @apply font-sans antialiased;
+        letter-spacing: -0.011em;
+        line-height: 1.6;
+        background: var(--bg-base);
+        color: var(--text-primary);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-heading;
+        text-wrap: balance;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent-cyan);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
 }
 
-html {
-    scroll-behavior: smooth;
-}
+@layer components {
+    .site-container {
+        @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
+    }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
+    .site-section {
+        padding-block: clamp(4rem, 8vw, 7rem);
+    }
 
-* {
-    box-sizing: border-box;
-}
+    .section-label {
+        @apply text-sm font-medium;
+        color: var(--text-secondary);
+    }
 
-/* Limit repaints and improve font rendering */
-* {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
+    .hero-title,
+    .page-title,
+    .section-title {
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+    }
 
-/* Weather: the light top of the sky. Hero bands stay blue with white text;
-   everything below the fold is flat white with sky glows in the band layer.
-   Two gradient layers only: taller stacks mis-rasterize when the band is
-   partially scrolled out of view. */
-.header-gradient,
-.realigned-hero {
-    background:
-        radial-gradient(ellipse 90% 70% at 12% 10%, rgba(255, 255, 255, 0.34) 0%, transparent 55%),
-        radial-gradient(ellipse 140% 130% at 72% 24%, #7dd3fc 0%, #38bdf8 20%, #0ea5e9 42%, #0284c7 66%, #075985 100%);
-}
+    .hero-title {
+        font-size: clamp(2.75rem, 5.6vw, 4.75rem);
+        letter-spacing: -0.04em;
+    }
 
-/* Content band: white with faint sky glows. Replaces the former dark
-   section gradient; carries ink text, never white. */
-.realigned-band {
-    background:
-        radial-gradient(ellipse 86% 58% at 8% 15%, rgba(125, 211, 252, 0.22) 0%, transparent 58%),
-        radial-gradient(ellipse 72% 54% at 94% 82%, rgba(32, 168, 223, 0.12) 0%, transparent 62%),
-        #ffffff;
-}
+    .page-title {
+        font-size: clamp(2.5rem, 4vw, 3.75rem);
+    }
 
-.realigned-card {
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-surface);
-    box-shadow: 0 20px 44px -30px rgba(3, 105, 161, 0.35);
-}
+    .section-title {
+        font-size: clamp(2rem, 3.4vw, 3.25rem);
+        line-height: 1.12;
+    }
 
-.realigned-primary-button,
-.realigned-secondary-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border-radius: 0.25rem;
-    padding: 0.9rem 1.2rem;
-    font-weight: 600;
-    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
-}
+    .lead {
+        font-size: 1.125rem;
+        line-height: 1.65;
+        text-wrap: pretty;
+        color: var(--text-secondary);
+    }
 
-.realigned-primary-button {
-    color: #ffffff;
-    background: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-gold) 100%);
-    border: 1px solid transparent;
-    box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--accent-orange) 88%, transparent);
-}
+    .text-link {
+        @apply inline-flex items-center gap-2 font-semibold underline underline-offset-4;
+        color: var(--accent-cyan);
+    }
+    .text-link:hover {
+        color: var(--action-hover);
+    }
+    .text-link svg {
+        flex: none;
+    }
 
-.realigned-secondary-button {
-    color: #ffffff;
-    background: linear-gradient(105deg, #0369a1 0%, #0284c7 55%, #0e7490 100%);
-    border: 1px solid transparent;
-    box-shadow: 0 10px 22px -14px color-mix(in srgb, #0369a1 85%, transparent);
-}
+    /* Windshift's blue band: keep the grid below the shade and behind the content. */
+    .realigned-hero {
+        position: relative;
+        isolation: isolate;
+        color: white;
+        background:
+            radial-gradient(ellipse 90% 75% at 12% 10%, rgb(125 211 252 / 20%), transparent 58%),
+            radial-gradient(ellipse 85% 90% at 95% 100%, rgb(14 116 144 / 70%), transparent 62%),
+            linear-gradient(135deg, #0ea5e9, #0284c7 48%, #0e7490);
+    }
 
-.realigned-primary-button:hover,
-.realigned-secondary-button:hover {
-    transform: translateY(-1px);
-}
+    .realigned-hero::before,
+    .realigned-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+    }
 
-.realigned-primary-button:hover {
-    background: linear-gradient(135deg, var(--conversion-hover) 0%, var(--accent-orange) 100%);
-    box-shadow: 0 12px 26px -12px color-mix(in srgb, var(--accent-orange) 92%, transparent);
-}
+    .realigned-hero::before {
+        background: radial-gradient(circle, rgb(255 255 255 / 16%) 1.4px, transparent 1.5px) 0 0 / 22px 22px;
+        mask-image: radial-gradient(ellipse 72% 72% at 50% 44%, black, rgb(0 0 0 / 85%) 45%, transparent);
+    }
 
-.realigned-secondary-button:hover {
-    background: linear-gradient(105deg, #075985 0%, #0369a1 55%, #0e7490 100%);
-    border-color: transparent;
-}
+    .realigned-hero::after {
+        background: linear-gradient(100deg, rgb(8 47 73 / 49%), rgb(8 47 73 / 37%), rgb(8 51 68 / 22%));
+    }
 
-/* On the blue weather band the secondary keeps its translucent glass look;
-   a blue gradient would melt into the sky behind it. */
-.realigned-hero .realigned-secondary-button {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.35);
-    backdrop-filter: blur(10px);
-}
+    .realigned-hero .lead {
+        color: white;
+    }
+    .realigned-hero a:focus-visible {
+        outline-color: white;
+    }
 
-.realigned-hero .realigned-secondary-button:hover {
-    background: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.55);
-}
+    .realigned-band {
+        background:
+            radial-gradient(ellipse 86% 58% at 8% 15%, rgba(125, 211, 252, 0.22) 0%, transparent 58%),
+            radial-gradient(ellipse 72% 54% at 94% 82%, rgba(32, 168, 223, 0.12) 0%, transparent 62%), #ffffff;
+    }
 
-/* Focus visibility for keyboard users across the whole site. */
-:focus-visible {
-    outline: 2px solid var(--accent-sky-soft);
-    outline-offset: 3px;
+    .realigned-card {
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-surface);
+        border-radius: 0.375rem;
+    }
+
+    .interactive-card {
+        transition: border-color 150ms ease-out, background-color 150ms ease-out;
+    }
+
+    .interactive-card:is(:hover, :focus-visible) {
+        border-color: var(--border-strong);
+        background-color: var(--bg-surface-hover);
+    }
+
+    /* Reading layouts share the wide navigation shell and compact mobile controls. */
+    .reading-layout {
+        @apply mx-auto max-w-[90rem] px-4 py-8 sm:px-6 sm:py-12 lg:px-8;
+    }
+
+    .reading-grid {
+        @apply grid grid-cols-1 items-start gap-8 lg:grid-cols-[15rem_minmax(0,1fr)];
+    }
+
+    .reading-panel {
+        @apply min-w-0 p-5 sm:p-9;
+    }
+
+    .reading-menu {
+        @apply mb-4 flex w-full items-center justify-between px-4 py-3 text-sm font-semibold lg:hidden;
+    }
+
+    .reading-nav-link {
+        @apply flex items-center justify-between gap-3 rounded px-3 py-2.5 text-sm font-medium leading-snug transition-colors;
+        color: var(--text-secondary);
+    }
+
+    .reading-nav-link:hover {
+        color: var(--text-primary);
+        background: var(--bg-surface-hover);
+    }
+
+    .reading-nav-link.active {
+        background: var(--action-soft);
+        color: var(--accent-cyan);
+        box-shadow: inset 2px 0 var(--accent-cyan);
+    }
+
+    /* Use the typography plugin's spacing and not-prose boundary for embedded demos. */
+    .prose.site-prose {
+        --tw-prose-body: var(--text-secondary);
+        --tw-prose-headings: var(--text-primary);
+        --tw-prose-bold: var(--text-primary);
+        --tw-prose-links: var(--accent-cyan);
+        --tw-prose-counters: var(--accent-cyan);
+        --tw-prose-bullets: var(--accent-cyan);
+        --tw-prose-hr: var(--border-subtle);
+        --tw-prose-quotes: var(--text-primary);
+        --tw-prose-quote-borders: var(--accent-sky-soft);
+        --tw-prose-code: var(--accent-cyan);
+        --tw-prose-pre-bg: var(--text-primary);
+        --tw-prose-pre-code: var(--bg-elevated);
+        --tw-prose-th-borders: var(--border-strong);
+        --tw-prose-td-borders: var(--border-subtle);
+        max-width: none;
+        overflow-wrap: anywhere;
+    }
+
+    .site-prose :is(h2, h3, h4):not(.not-prose *) {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        scroll-margin-top: 10rem;
+    }
+
+    .site-prose a:not(.not-prose *),
+    .inline-link {
+        color: var(--accent-cyan);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .site-prose a:hover,
+    .inline-link:hover {
+        color: var(--action-hover);
+    }
+
+    .site-prose :is(h2, h3, h4) > a[href^="#"] {
+        color: inherit;
+        font-weight: inherit;
+        text-decoration: none;
+    }
+
+    .site-prose :not(pre) > code {
+        background: var(--bg-elevated);
+        border-radius: 0.25rem;
+        padding: 0.12em 0.35em;
+    }
+
+    .site-prose code::before,
+    .site-prose code::after {
+        content: none;
+    }
+
+    .site-prose table {
+        display: block;
+        overflow-x: auto;
+        overflow-wrap: normal;
+    }
+
+    .site-prose :is(th, td) {
+        border: 1px solid var(--border-subtle);
+        padding: 0.65rem 0.8rem;
+        text-align: left;
+    }
+
+    .site-prose th {
+        background: var(--bg-surface-hover);
+    }
+
+    .site-prose :is(img, video) {
+        margin-inline: auto;
+        border-radius: 0.5rem;
+        box-shadow: var(--shadow-frame);
+    }
+
+    .image-overlay {
+        @apply fixed inset-0 z-[500] flex items-center justify-center bg-slate-950/80 backdrop-blur-sm;
+        padding: 5vh 5vw;
+    }
+
+    .image-overlay img {
+        @apply pointer-events-none max-h-full max-w-full rounded-xl;
+    }
+
+    .product-frame {
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-frame);
+        background: white;
+        overflow: hidden;
+    }
+
+    /* Shared backdrop for product previews and the homepage card illustrations. */
+    .product-plate {
+        --accent: #7dd3fc;
+        position: relative;
+        isolation: isolate;
+        border-radius: 0.5rem;
+        background:
+            radial-gradient(ellipse 50% 80% at 24% -7%, color-mix(in srgb, var(--accent) 28%, white), transparent),
+            radial-gradient(ellipse 54% 65% at 82% 108%, color-mix(in srgb, var(--accent) 78%, white), transparent),
+            radial-gradient(ellipse 72% 90% at -12% 44%, var(--accent), transparent),
+            color-mix(in srgb, var(--accent) 44%, var(--text-primary));
+    }
+
+    .product-plate::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(circle, rgb(255 255 255 / 27%) 1px, transparent 1.5px) center / 18px 18px;
+    }
+
+    .product-plate > .product-frame {
+        width: 100%;
+        box-shadow: none;
+    }
+
+    .feature-row {
+        @apply grid items-center gap-6 lg:grid-cols-[0.84fr_1.16fr] lg:gap-12;
+    }
+
+    .feature-row h3 {
+        @apply mb-4 text-3xl font-bold tracking-tight;
+    }
+
+    .feature-row .product-plate {
+        @apply p-4 sm:p-6;
+    }
+
+    @media (min-width: 1024px) {
+        .feature-row:nth-child(even) {
+            grid-template-columns: 1.16fr 0.84fr;
+        }
+
+        .feature-row:nth-child(even) .product-plate {
+            order: -1;
+        }
+    }
+
+    .realigned-primary-button,
+    .realigned-secondary-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 0.25rem;
+        border: 1px solid transparent;
+        padding: 0.8rem 1.25rem;
+        font-weight: 600;
+        line-height: 1.4;
+        text-align: center;
+        transition:
+            background-color 150ms ease-out,
+            box-shadow 150ms ease-out;
+    }
+
+    .realigned-primary-button {
+        color: white;
+        background: linear-gradient(to right, var(--accent-orange), var(--accent-gold));
+        box-shadow: 0 6px 14px -7px rgb(15 23 42 / 35%);
+    }
+
+    .realigned-secondary-button {
+        color: white;
+        background: var(--accent-cyan);
+    }
+
+    .realigned-primary-button:hover {
+        background: linear-gradient(to right, #fb923c, #fbbf24);
+    }
+
+    .realigned-secondary-button:hover {
+        background: var(--action-hover);
+    }
+
+    .realigned-hero .realigned-primary-button {
+        box-shadow:
+            0 10px 15px -3px rgb(0 0 0 / 30%),
+            0 4px 6px -4px rgb(0 0 0 / 30%);
+    }
+
+    .realigned-hero .realigned-secondary-button {
+        color: #103450;
+        background: linear-gradient(to right, #f0f9ff, #bae6fd);
+        border-color: #bae6fd;
+    }
+
+    .realigned-hero .realigned-secondary-button:hover {
+        background: linear-gradient(to right, #bae6fd, #a5def7);
+    }
 }

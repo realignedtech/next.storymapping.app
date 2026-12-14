@@ -1,5 +1,6 @@
 <script>
 	import { page } from '$app/stores';
+	import BookOpen from '@lucide/svelte/icons/book-open';
 	import SiteShell from './SiteShell.svelte';
 	import DocsNav from './DocsNav.svelte';
 	import DocsSidebar from './DocsSidebar.svelte';
@@ -81,11 +82,18 @@
 >
 	{#snippet subnav()}<DocsNav />{/snippet}
 
-	<main class="docs-shell">
-		<div class="mx-auto max-w-[90rem] px-4 pb-10 pt-12 sm:px-6 sm:pb-12 sm:pt-14 lg:px-8 lg:pb-14 lg:pt-16">
+	<main class="realigned-band">
+		<div class="reading-layout">
+			<header class="mb-6 sm:mb-9">
+				<p class="flex items-center gap-2 text-sm font-medium text-[var(--accent-cyan)]">
+					<BookOpen size={16} class="shrink-0" /> {sectionLabel}
+				</p>
+				<h1 id="docs-title" class="mt-2 text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-4xl">{currentTitle}</h1>
+			</header>
+
 			<button
 				type="button"
-				class="mobile-menu-button lg:hidden"
+				class="reading-menu realigned-card"
 				onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
 				aria-expanded={mobileMenuOpen}
 				aria-controls="docs-navigation"
@@ -97,18 +105,18 @@
 				<svg class:rotate-180={mobileMenuOpen} class="h-4 w-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" /></svg>
 			</button>
 
-				<div id="docs-navigation" hidden={!mobileMenuOpen} class="mobile-menu-panel lg:hidden">
-					<DocsSidebar navigation={currentNav} {currentRoute} {active} isPro={isProDocs} onnavigate={() => (mobileMenuOpen = false)} />
-				</div>
+			<div id="docs-navigation" hidden={!mobileMenuOpen} class="realigned-card mb-4 p-4 lg:hidden">
+				<DocsSidebar navigation={currentNav} {currentRoute} {active} isPro={isProDocs} onnavigate={() => (mobileMenuOpen = false)} />
+			</div>
 
-			<div class="docs-grid">
+			<div class="reading-grid xl:grid-cols-[15rem_minmax(0,1fr)_12rem]">
 				<aside class="hidden lg:block">
 					<div class="sticky top-36">
 						<DocsSidebar navigation={currentNav} {currentRoute} {active} isPro={isProDocs} />
 					</div>
 				</aside>
 
-				<DocsArticle title={currentTitle} {sectionLabel} onheadingschange={(value) => (headings = value)}>
+				<DocsArticle onheadingschange={(value) => (headings = value)}>
 					{@render children()}
 				</DocsArticle>
 
@@ -121,52 +129,3 @@
 		</div>
 	</main>
 </SiteShell>
-
-<style>
-	.docs-shell {
-		min-height: 58vh;
-		border-top: 1px solid var(--border-subtle);
-		background:
-			radial-gradient(circle at 68% 0%, rgba(125, 211, 252, 0.16), transparent 34rem),
-			var(--bg-base);
-	}
-
-	.docs-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		align-items: start;
-		gap: 2rem;
-	}
-
-	.mobile-menu-button {
-		display: flex;
-		width: 100%;
-		align-items: center;
-		justify-content: space-between;
-		border: 1px solid var(--border-subtle);
-		border-radius: 0.375rem;
-		background: var(--bg-surface);
-		padding: 0.8rem 0.9rem;
-		color: var(--text-primary);
-		font-size: 0.86rem;
-		font-weight: 600;
-	}
-
-	.mobile-menu-panel {
-		margin: 0.65rem 0 1rem;
-		border: 1px solid var(--border-subtle);
-		border-radius: 0.375rem;
-		background: var(--bg-surface);
-		padding: 1rem;
-	}
-
-	@media (min-width: 1024px) {
-		.docs-grid { grid-template-columns: 15rem minmax(0, 1fr); }
-		.mobile-menu-button,
-		.mobile-menu-panel { display: none; }
-	}
-
-	@media (min-width: 1280px) {
-		.docs-grid { grid-template-columns: 15rem minmax(0, 1fr) 12rem; }
-	}
-</style>

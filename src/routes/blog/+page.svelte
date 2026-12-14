@@ -64,21 +64,21 @@
 			eyebrow="Articles"
 			title="User story mapping in practice"
 			description="Guides for structuring a map, planning across projects, and working with Jira fields."
-			compact
+			size="compact"
 		/>
 
-		<section aria-labelledby="articles-title" class="realigned-band py-16 sm:py-20">
-			<div class="mx-auto grid max-w-5xl gap-5 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+		<section aria-labelledby="articles-title" class="realigned-band site-section">
+			<div class="site-container grid gap-6 lg:grid-cols-2">
 				{#each articles as article}
 					<article class="realigned-card flex h-full flex-col rounded-xl p-6 sm:p-7">
-						<time datetime={article.date} class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent-cyan)]">
+						<time datetime={article.date} class="section-label">
 							{new Date(`${article.date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
 						</time>
-						<h2 class="mt-4 text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+						<h2 class="mt-3 text-2xl font-bold tracking-tight">
 							<a href={article.href} class="transition-colors hover:text-[var(--accent-cyan)]">{article.title}</a>
 						</h2>
 						<p class="mt-3 flex-1 leading-7 text-[var(--text-secondary)]">{article.description}</p>
-						<a href={article.href} class="mt-6 inline-flex items-center text-sm font-semibold text-[var(--accent-cyan)] transition-colors hover:text-[var(--action-hover)]">
+						<a href={article.href} class="text-link mt-6 self-start">
 							Read article<span class="sr-only">: {article.title}</span> <span aria-hidden="true" class="ml-1.5">→</span>
 						</a>
 					</article>

@@ -1,5 +1,5 @@
-<main class="max-w-4xl mx-auto pb-24 px-4">
-	<section class="prose prose-lg max-w-none prose-headings:text-gray-800 prose-p:text-gray-700 prose-p:leading-relaxed prose-li:text-gray-700 prose-a:text-blue-600 hover:prose-a:text-blue-500">
+<main class="max-w-4xl">
+	<section class="prose site-prose">
 		<h2>Security Policy, Risk, and Governance</h2>
 
 		<p>This policy sets out the general principles and guidelines for managing Security @ Realigned Technologies.</p>

@@ -16,15 +16,15 @@ Open **Story Maps** from the project navigation and pick the board the map shoul
 
 The top row is the backbone: the activities a user completes, in order. For the shop example:
 
-- Search for a product
-- View the product page
-- Add the product to the cart
-- View the cart
+- Find products
+- Review product details
+- Manage the shopping cart
 - Check out
+- Track the order
 
 Keep the backbone short and in the user's language. If something on the row is really a feature rather than a step a person takes, it belongs lower down as an epic or a story.
 
-<figure class="article-mockup">
+<figure class="article-mockup not-prose">
 	<StoryMapDemo />
 	<figcaption>The map from the example, with the backbone on top and the backlog underneath. Switch the swimlanes to <strong>Releases</strong> to slice a release.</figcaption>
 </figure>

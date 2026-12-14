@@ -1,6 +1,6 @@
-<main class="max-w-6xl mx-auto flex flex-col pb-24 px-4">
-	<div class="overflow-x-auto">
-		<table class="border-collapse border border-gray-400 w-full text-sm">
+<main class="text-[var(--text-secondary)]">
+	<div class="overflow-x-auto rounded-xl">
+		<table class="w-full min-w-[62rem] border-collapse text-sm leading-relaxed [&_a]:underline [&_a]:underline-offset-4 [&_td]:border-[var(--border-subtle)] [&_td]:align-top [&_th]:border-[var(--border-subtle)] [&_th]:bg-[var(--bg-surface-strong)] [&_th]:font-semibold [&_th]:text-[var(--text-primary)] [&_tr:nth-child(even)]:bg-[var(--bg-surface-hover)]">
 			<thead>
 				<tr>
 					<th class="border border-gray-300 p-4 text-left">Section Heading</th>

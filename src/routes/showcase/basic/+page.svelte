@@ -3,7 +3,6 @@
 	import PageHero from '$lib/components/PageHero.svelte';
 	import ShowcaseNav from '$lib/components/ShowcaseNav.svelte';
 	import Marketplace from '$lib/components/Marketplace.svelte';
-	import DottedClouds from '$lib/components/DottedClouds.svelte';
 	import { page } from '$app/stores';
 	import { canonicalUrlFor } from '$lib/seo/canonical.js';
 	import { softwareApplicationSchema } from '$lib/seo/schema.js';
@@ -40,62 +39,64 @@
 		>
 			<div class="flex items-center justify-center">
 				<div class="w-full max-w-6xl">
-					<img src="/main/smfree.png" width="2260" height="1394" alt="Basic Story Maps for Jira Screenshot" fetchpriority="high" decoding="async" class="rounded-xl border border-[var(--border-subtle)] shadow-2xl" />
+					<img src="/main/smfree.png" width="2260" height="1394" alt="Basic Story Maps for Jira Screenshot" fetchpriority="high" decoding="async" class="product-frame" />
 				</div>
 			</div>
 			<Marketplace dark marketplaceLink={APP_LINK} />
 		</PageHero>
 
-	<section aria-label="Features" class="realigned-band relative w-full overflow-hidden py-20 text-[var(--text-primary)]">
-		<DottedClouds waveFrequency={1.4} waveAmplitude={0.9} opacity={0.16} dotColor="3, 105, 161" />
-		<div class="max-w-6xl mx-auto px-4 relative z-10">
+	<section aria-label="Features" class="site-section">
+		<div class="site-container">
 			<div class="text-center mb-16">
-				<h2 class="text-4xl font-bold mb-4 text-[var(--text-primary)]">What you can do with the map</h2>
+				<h2 class="section-title mb-4">What you can do with the map</h2>
 			</div>
 
-			<div class="space-y-20">
-				<div class="flex flex-col md:flex-row items-center gap-12">
-					<div class="md:w-1/2">
-						<h3 class="text-3xl font-bold mb-6">Put the journey above the backlog</h3>
+			<div class="space-y-14 lg:space-y-20">
+				<div class="feature-row">
+					<div>
+						<h3>Put the journey above the backlog</h3>
 						<p class="text-lg leading-relaxed text-[var(--text-secondary)]">The top row keeps the user’s steps in view. The cards underneath are the Jira issues that support each step, so the team can talk about the experience and the work at the same time.</p>
 						<p class="mt-5 leading-relaxed text-[var(--text-secondary)]">In a planning session you can spot missing work, discuss trade-offs, and agree on what belongs in the first release.</p>
 					</div>
-					<div class="md:w-1/2">
-						<img src="/main/smfree.png" width="1162" height="713" alt="Basic Story Map" loading="lazy" decoding="async" class="rounded-xl border border-[var(--border-subtle)] shadow-xl"/>
+					<div class="product-plate">
+						<img src="/main/smfree.png" width="1162" height="713" alt="Basic Story Map" loading="lazy" decoding="async" class="product-frame"/>
 					</div>
 				</div>
 
-				<div class="flex flex-col md:flex-row-reverse items-center gap-12">
-					<div class="md:w-1/2">
-						<h3 class="text-3xl font-bold mb-6">Keep Jira issues in the conversation</h3>
+				<div class="feature-row">
+					<div>
+						<h3>Keep Jira issues in the conversation</h3>
 						<p class="text-lg leading-relaxed text-[var(--text-secondary)]">Work with the issues your team already has in Jira, arranged into a map that is easier to scan than a long backlog. Move cards as the plan changes without leaving the planning view.</p>
 						<p class="mt-5 leading-relaxed text-[var(--text-secondary)]">Product, design, and delivery can point to the same piece of work while they decide what to do next.</p>
 					</div>
-					<div class="md:w-1/2">
-						<img src="/main/smfree2.png" width="2260" height="1394" alt="Sprint backlog management in Story Maps for Jira" loading="lazy" decoding="async" class="rounded-xl border border-[var(--border-subtle)] shadow-xl"/>
+					<div class="product-plate [--accent:#c4b5fd]">
+						<img src="/main/smfree2.png" width="2260" height="1394" alt="Sprint backlog management in Story Maps for Jira" loading="lazy" decoding="async" class="product-frame"/>
 					</div>
 				</div>
 
-				<div class="flex flex-col md:flex-row items-center gap-12">
-					<div class="md:w-1/2">
-						<h3 class="text-3xl font-bold mb-6">Give each release a visible boundary</h3>
+				<div class="feature-row">
+					<div>
+						<h3>Give each release a visible boundary</h3>
 						<p class="text-lg leading-relaxed text-[var(--text-secondary)]">Use swimlanes to place stories in the release or sprint where they are expected to land. The map shows how the pieces fit together before the team commits to the work.</p>
 					</div>
-					<div class="md:w-1/2">
-						<img src="/main/smfree3.png" width="2260" height="1394" alt="Custom swimlane planning in Story Maps for Jira" loading="lazy" decoding="async" class="rounded-xl border border-[var(--border-subtle)] shadow-xl"/>
+					<div class="product-plate [--accent:#6ee7b7]">
+						<img src="/main/smfree3.png" width="2260" height="1394" alt="Custom swimlane planning in Story Maps for Jira" loading="lazy" decoding="async" class="product-frame"/>
 					</div>
 				</div>
 			</div>
 
-			<div class="mt-16 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-hover)] p-8 text-center">
-				<h3 class="text-2xl font-bold mb-4 text-[var(--text-primary)]">The new Story Maps experience is live</h3>
-				<p class="mb-6 text-lg text-[var(--text-secondary)]">Story Maps for Jira now supports multiple maps per project, sprint and release swimlanes, and configurable hierarchy.</p>
+		</div>
+	</section>
+
+	<section class="realigned-hero py-16 text-center sm:py-20">
+			<div class="site-container">
+				<h3 class="section-title">The new Story Maps experience is live</h3>
+				<p class="lead mx-auto mb-8 mt-4 max-w-2xl">Story Maps for Jira now supports multiple maps per project, sprint and release swimlanes, and configurable hierarchy.</p>
 				<a href={APP_LINK} target="_blank" rel="noreferrer" data-umami-event="marketplace_click" data-umami-event-product="story_maps" data-umami-event-listing-id="1224357" data-umami-event-source-page={sourcePage} data-umami-event-placement="showcase_bottom" class="realigned-primary-button">
 					View Story Maps on Atlassian Marketplace
 				</a>
-				<p class="mt-6 text-base text-[var(--text-secondary)]">New to the app? <a href="/docs/getting-started" class="font-semibold text-[var(--accent-cyan)] no-underline">Set up your first map</a> or read the <a href="/docs/tutorials" class="font-semibold text-[var(--accent-cyan)] no-underline">tutorials</a>.</p>
+				<p class="mt-6">New to the app? <a href="/docs/getting-started" class="font-semibold underline underline-offset-4">Set up your first map</a> or read the <a href="/docs/tutorials" class="font-semibold underline underline-offset-4">tutorials</a>.</p>
 			</div>
-		</div>
 	</section>
 	</main>
 </SiteShell>

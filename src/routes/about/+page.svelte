@@ -70,12 +70,12 @@
 			description="Realigned builds focused Jira apps for product and delivery teams. Story Maps for Jira and Advanced Story Maps for Jira are two of them."
 		/>
 
-		<section aria-labelledby="company-title" class="realigned-band border-y border-[var(--border-subtle)] py-16 sm:py-20">
-			<div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:items-start lg:px-8">
+		<section aria-labelledby="company-title" class="realigned-band site-section border-b border-[var(--border-subtle)]">
+			<div class="site-container grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
 				<div>
-					<p class="text-sm font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">The company</p>
-					<h2 id="company-title" class="mt-4 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">A Swiss software company</h2>
-					<p class="mt-5 text-lg leading-8 text-[var(--text-secondary)]">
+					<p class="section-label">The company</p>
+					<h2 id="company-title" class="section-title mt-3">A Swiss software company</h2>
+					<p class="lead mt-4">
 						Realigned Technologies is a Swiss software company serving teams worldwide. We build tools for teams that want clarity in planning, ownership of their systems, and fewer surprises in the software they depend on.
 					</p>
 					<p class="mt-4 leading-7 text-[var(--text-secondary)]">
@@ -84,7 +84,7 @@
 				</div>
 
 				<div class="realigned-card rounded-xl p-7">
-					<h3 class="text-lg font-semibold text-[var(--text-primary)]">Company details</h3>
+					<h3 class="text-2xl font-bold tracking-tight">Company details</h3>
 					<address class="mt-4 not-italic leading-7 text-[var(--text-secondary)]">
 						<strong class="font-semibold text-[var(--text-primary)]">Realigned Technologies Ltd</strong><br />
 						Suurstoffi 16<br />
@@ -92,23 +92,23 @@
 						Switzerland
 					</address>
 					<p class="mt-4 leading-7 text-[var(--text-secondary)]">
-						Email <a class="font-semibold text-[var(--accent-cyan)] no-underline hover:text-[var(--action-hover)]" href="mailto:info@realigned.io">info@realigned.io</a>
+						Email <a class="inline-link" href="mailto:info@realigned.io">info@realigned.io</a>
 					</p>
 					<a href="/contact" class="realigned-secondary-button mt-6 w-fit">Contact Realigned</a>
 				</div>
 			</div>
 		</section>
 
-		<section aria-labelledby="values-title" class="bg-[var(--bg-base)] py-16 sm:py-20">
-			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+		<section aria-labelledby="values-title" class="site-section">
+			<div class="site-container">
 				<div class="max-w-2xl">
-					<p class="text-sm font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">How we build</p>
-					<h2 id="values-title" class="mt-4 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">Principles we work from</h2>
+					<p class="section-label">How we build</p>
+					<h2 id="values-title" class="section-title mt-3">Principles we work from</h2>
 				</div>
-				<div class="mt-12 grid gap-5 md:grid-cols-3">
+				<div class="mt-10 grid gap-6 lg:grid-cols-3">
 					{#each values as value}
 						<article class="realigned-card rounded-xl p-7">
-							<h3 class="text-xl font-semibold text-[var(--text-primary)]">{value.title}</h3>
+							<h3 class="text-2xl font-bold tracking-tight">{value.title}</h3>
 							<p class="mt-3 leading-7 text-[var(--text-secondary)]">{value.text}</p>
 						</article>
 					{/each}
@@ -116,20 +116,20 @@
 			</div>
 		</section>
 
-		<section aria-labelledby="apps-title" class="realigned-band border-y border-[var(--border-subtle)] py-16 sm:py-20">
-			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+		<section aria-labelledby="apps-title" class="site-section border-y border-[var(--border-subtle)] bg-[var(--bg-surface-hover)]">
+			<div class="site-container">
 				<div class="max-w-2xl">
-					<p class="text-sm font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">Our Jira apps</p>
-					<h2 id="apps-title" class="mt-4 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">Story mapping that stays in Jira</h2>
-					<p class="mt-5 text-lg leading-8 text-[var(--text-secondary)]">
+					<p class="section-label">Our Jira apps</p>
+					<h2 id="apps-title" class="section-title mt-3">Story mapping that stays in Jira</h2>
+					<p class="lead mt-4">
 						Story Maps for Jira puts the user journey above the backlog so a team can see the shape of the work and decide what belongs in the next release. Advanced Story Maps for Jira extends the same map for complex planning environments.
 					</p>
 				</div>
 
-				<div class="mt-12 grid gap-5 md:grid-cols-3">
+				<div class="mt-10 grid gap-6 lg:grid-cols-3">
 					{#each principles as principle}
 						<article class="realigned-card rounded-xl p-7">
-							<h3 class="text-xl font-semibold text-[var(--text-primary)]">{principle.title}</h3>
+							<h3 class="text-2xl font-bold tracking-tight">{principle.title}</h3>
 							<p class="mt-3 leading-7 text-[var(--text-secondary)]">{principle.text}</p>
 						</article>
 					{/each}
@@ -142,19 +142,19 @@
 			</div>
 		</section>
 
-		<section aria-labelledby="author-title" class="bg-[var(--bg-base)] py-16 sm:py-20">
-			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+		<section aria-labelledby="author-title" class="site-section">
+			<div class="site-container">
 				<div class="realigned-card grid gap-8 rounded-xl p-8 md:grid-cols-[auto_1fr] md:items-start md:p-10">
 					<div class="flex h-20 w-20 items-center justify-center rounded-full bg-[var(--action-soft)] text-2xl font-bold text-[var(--accent-cyan)]" aria-hidden="true">SE</div>
 					<div>
-						<p class="text-sm font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">Author</p>
+						<p class="section-label">Author</p>
 						<h2 id="author-title" class="mt-3 text-2xl font-semibold tracking-tight text-[var(--text-primary)]">Stefan Ernst</h2>
 						<p class="mt-1 text-sm font-semibold text-[var(--accent-cyan)]">Author, Story Maps documentation</p>
 						<p class="mt-4 leading-7 text-[var(--text-secondary)]">
 							Stefan Ernst works on Story Maps for Jira at Realigned Technologies. The documentation, tutorials, and articles on this site are written and maintained by the team that builds the app, so answers come from close to the product.
 						</p>
 						<p class="mt-4 leading-7 text-[var(--text-secondary)]">
-							Found a mistake or an unclear answer? <a class="font-semibold text-[var(--accent-cyan)] no-underline hover:text-[var(--action-hover)]" href="/contact">Contact us</a> and it will be reviewed.
+							Found a mistake or an unclear answer? <a class="inline-link" href="/contact">Contact us</a> and it will be reviewed.
 						</p>
 					</div>
 				</div>

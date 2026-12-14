@@ -1,5 +1,5 @@
-<main class="max-w-4xl mx-auto pb-24 px-4 min-h-[50vh]">
-	<section class="prose prose-lg max-w-none prose-headings:text-gray-800 prose-p:text-gray-700 prose-p:leading-relaxed prose-li:text-gray-700 prose-a:text-blue-600 hover:prose-a:text-blue-500">
+<main class="max-w-4xl">
+	<section class="prose site-prose">
 		<h2>Security Scanning with Snyk</h2>
 
 		<p>We use Snyk to scan the following:</p>

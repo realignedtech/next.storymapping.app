@@ -31,10 +31,10 @@ test('customer copy does not use pre-release positioning', () => {
 	}
 });
 
-test('homepage presents the adoption milestone as installations, not teams', () => {
+test('homepage reports installed Jira sites rather than a team or customer count', () => {
 	const home = readFileSync('src/routes/+page.svelte', 'utf8');
-	assert.match(home, /Over .*3,000 installations/);
-	assert.doesNotMatch(home, /3,000\+ Jira teams/);
+	assert.match(home, /2,500\+ Jira sites/);
+	assert.doesNotMatch(home, /[\d,]+\+? (?:Jira )?(?:teams|customers)\b/i);
 });
 
 test('Story Maps documentation includes multiple maps per project', () => {

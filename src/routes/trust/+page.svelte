@@ -55,7 +55,7 @@
 <main>
 	<div class="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
 		<div class="max-w-2xl">
-			<p class="text-sm font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">Trust Center</p>
+			<p class="section-label">Trust Center</p>
 			<h2 class="mt-3 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">Security practices and policies.</h2>
 			<p class="mt-3 leading-7 text-[var(--text-secondary)]">How Realigned handles application security, privacy, vulnerability management, and operational controls.</p>
 		</div>

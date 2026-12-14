@@ -6,12 +6,12 @@
 	let sourcePage = $derived($page.url.pathname === '/' ? '/' : $page.url.pathname.replace(/\/+$/, ''));
 </script>
 
-<footer class="w-full border-t border-white/25 bg-[linear-gradient(105deg,#0369a1_0%,#0284c7_48%,#0e7490_100%)] text-white">
-	<div class="mx-auto px-4 py-12 transition-[max-width] duration-300 ease-in-out sm:px-6 lg:px-8 lg:py-16 {wide ? 'max-w-[90rem]' : 'max-w-7xl'}">
+<footer class="realigned-hero border-t border-white/25 [&_a:hover]:underline">
+	<div class="site-container py-12 lg:py-16 {wide ? 'max-w-[90rem]' : ''}">
 		<div class="grid grid-cols-2 gap-8 md:grid-cols-4 lg:gap-12">
 			<div class="col-span-2 md:col-span-1">
 				<img src="/Realigned.svg?v=2" width="140" height="40" loading="lazy" decoding="async" alt="Realigned Technologies" class="mb-4 h-9 w-auto" />
-				<p class="max-w-xs text-sm leading-relaxed text-white/75">Focused Jira apps for product and delivery teams, built by Realigned Technologies Ltd.</p>
+				<p class="max-w-xs text-sm leading-relaxed">Focused Jira apps for product and delivery teams, built by Realigned Technologies Ltd.</p>
 				<div class="mt-5 flex items-center gap-4">
 					<a class="text-white/75 transition-colors hover:text-white" href="https://twitter.com/RealignedT" aria-label="Realigned on Twitter" rel="noreferrer">
 						<svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" /></svg>
@@ -22,13 +22,13 @@
 				</div>
 			</div>
 			<div>
-				<h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Product</h2>
-				<ul class="space-y-3 text-sm text-white/75">
+				<h2 class="mb-4 text-lg font-semibold">Product</h2>
+				<ul class="space-y-3 text-sm">
 					<li>
 						<a class="transition-colors hover:text-white" href="/free-app">Story Maps for Jira</a>
 					</li>
 					<li>
-						<a class="transition-colors hover:text-white" href="/showcase/advanced">Advanced Story Maps</a>
+						<a class="transition-colors hover:text-white" href="/showcase/advanced">Advanced Story Maps for Jira</a>
 					</li>
 					<li>
 						<a class="transition-colors hover:text-white" href="/download" data-umami-event="download_click" data-umami-event-destination="/download" data-umami-event-source-page={sourcePage} data-umami-event-placement="footer">Compare editions</a>
@@ -36,8 +36,8 @@
 				</ul>
 			</div>
 			<div>
-				<h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Resources</h2>
-				<ul class="space-y-3 text-sm text-white/75">
+				<h2 class="mb-4 text-lg font-semibold">Resources</h2>
+				<ul class="space-y-3 text-sm">
 					<li>
 						<a class="transition-colors hover:text-white" href="/docs" data-umami-event="docs_journey" data-umami-event-destination="/docs" data-umami-event-source-page={sourcePage} data-umami-event-placement="footer">Documentation</a>
 					</li>
@@ -53,8 +53,8 @@
 				</ul>
 			</div>
 			<div>
-				<h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Company</h2>
-				<ul class="space-y-3 text-sm text-white/75">
+				<h2 class="mb-4 text-lg font-semibold">Company</h2>
+				<ul class="space-y-3 text-sm">
 					<li>
 						<a class="transition-colors hover:text-white" href="/about">About</a>
 					</li>
@@ -73,7 +73,7 @@
 				</ul>
 			</div>
 		</div>
-		<div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--footer-border)] pt-8 text-sm text-white/60 sm:flex-row">
+		<div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--footer-border)] pt-8 text-sm sm:flex-row">
 			<p>Copyright © {year} Realigned Technologies Ltd. All rights reserved.</p>
 			<a class="transition-colors hover:text-white" href="https://realigned.io?utm_source=storymapping_site" rel="noreferrer">realigned.io</a>
 		</div>

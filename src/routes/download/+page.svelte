@@ -61,7 +61,7 @@
 			eyebrow="Available on Atlassian Marketplace"
 			title="Choose the Story Maps edition for your team"
 			description="Both apps run inside Jira and are available through Atlassian Marketplace. Choose the one that fits how your team plans."
-			compact
+			size="compact"
 		>
 			<div class="flex flex-col justify-center gap-3 sm:flex-row">
 				<a href="#editions" class="realigned-primary-button">Compare editions</a>
@@ -69,11 +69,11 @@
 			</div>
 		</PageHero>
 
-		<section id="editions" aria-labelledby="editions-title" class="realigned-band scroll-mt-24 py-16 sm:py-20">
-			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+		<section id="editions" aria-labelledby="editions-title" class="realigned-band site-section scroll-mt-24">
+			<div class="site-container">
 				<div class="mx-auto max-w-3xl text-center">
-					<p class="text-sm font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">Compare editions</p>
-					<h2 id="editions-title" class="mt-4 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">Story Maps for Jira or Advanced Story Maps?</h2>
+					<p class="section-label">Compare editions</p>
+					<h2 id="editions-title" class="section-title mt-3">Story Maps for Jira or Advanced Story Maps for Jira?</h2>
 					<p class="mt-4 text-lg leading-8 text-[var(--text-secondary)]">Both editions keep planning connected to Jira issues. Advanced Story Maps adds more ways to structure and coordinate the work.</p>
 					<p class="mt-4 text-sm leading-6 text-[var(--text-muted)]">Both editions are paid apps. Each Atlassian Marketplace listing shows the current price and trial terms.</p>
 				</div>
@@ -86,11 +86,11 @@
 			</div>
 		</section>
 
-		<section aria-labelledby="install-steps-title" class="bg-[var(--bg-base)] py-16 sm:py-20">
-			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+		<section aria-labelledby="install-steps-title" class="site-section">
+			<div class="site-container">
 				<div class="max-w-2xl">
-					<p class="text-sm font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">Installation</p>
-					<h2 id="install-steps-title" class="mt-4 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">How installation works.</h2>
+					<p class="section-label">Installation</p>
+					<h2 id="install-steps-title" class="section-title mt-3">How installation works.</h2>
 				</div>
 
 				<ol class="mt-10 grid gap-5 md:grid-cols-3">
