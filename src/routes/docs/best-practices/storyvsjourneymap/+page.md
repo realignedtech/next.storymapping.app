@@ -6,9 +6,9 @@ preloadImage: "/img/journey-michael.png"
 
 A journey map and a user story map often contain the same pieces, so teams mix them up. They answer different questions at different points of the work. A journey map describes how a person experiences a product: the steps they take, what they expect, where they get stuck. A user story map arranges the work a team will deliver so that the next release is a coherent slice of that experience. One is for understanding; the other is for planning and building.
 
-## The short version
+## Journey maps and user story maps compared
 
-| | Journey map | User story map |
+| Comparison | Journey map | User story map |
 |---|---|---|
 | Question it answers | How does a specific type of user move through this, and how does it feel? | What do we build, in what order, and what goes in the next release? |
 | Written from | One persona's point of view | The team's point of view |
@@ -17,6 +17,8 @@ A journey map and a user story map often contain the same pieces, so teams mix t
 | Changes how often | Rarely, after research | Every sprint or release |
 | Owner | Product, UX, research | Product and delivery together |
 | Phase | Discovery and validation | Planning and implementation |
+
+Source: Realigned’s comparison of discovery and delivery workflows. Roles and update frequency vary by team.
 
 ## What a journey map is
 

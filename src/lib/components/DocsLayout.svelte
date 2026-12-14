@@ -52,7 +52,7 @@
 	let productTitle = $derived(isProDocs ? 'Advanced Story Maps for Jira' : 'Story Maps for Jira');
 	let pageDescription = $derived(meta.description || `${currentTitle} documentation for ${productTitle}.`);
 	let canonicalUrl = $derived(canonicalUrlFor($page.url.pathname));
-	let structuredData = $derived([
+	let article = $derived(
 		techArticleSchema({
 			headline: documentTitle,
 			description: pageDescription,
@@ -60,7 +60,10 @@
 			keywords: `${documentTitle}, ${productTitle}`,
 			product: productTitle,
 			dateModified: lastmodByPath[canonicalPathFor($page.url.pathname)]
-		}),
+		})
+	);
+	let structuredData = $derived([
+		article,
 		breadcrumbSchema([
 			{ name: 'Home', url: siteOrigin },
 			{ name: 'Documentation', url: `${siteOrigin}/docs` },
@@ -116,7 +119,7 @@
 					</div>
 				</aside>
 
-				<DocsArticle onheadingschange={(value) => (headings = value)}>
+				<DocsArticle modified={article.dateModified} onheadingschange={(value) => (headings = value)}>
 					{@render children()}
 				</DocsArticle>
 

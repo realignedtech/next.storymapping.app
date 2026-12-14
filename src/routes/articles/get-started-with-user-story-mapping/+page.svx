@@ -26,7 +26,7 @@ Keep the backbone short and in the user's language. If something on the row is r
 
 <figure class="article-mockup not-prose">
 	<StoryMapDemo />
-	<figcaption>The map from the example, with the backbone on top and the backlog underneath. Switch the swimlanes to <strong>Releases</strong> to slice a release.</figcaption>
+	<figcaption>The backbone sits above the backlog. Switch the swimlanes to <strong>Releases</strong> to slice a release. Source: Realigned’s interactive checkout example.</figcaption>
 </figure>
 
 ## 3. Add the epics

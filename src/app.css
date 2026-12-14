@@ -22,6 +22,8 @@
     --bg-surface-hover: #edf7fc;
     --bg-elevated: #edf7fb;
     --bg-surface-strong: #dceff8;
+    --board-surface: #f7f8fa;
+    --board-lane: #e5e7eb;
 
     /* Lines */
     --border-subtle: #d5e2eb;
@@ -167,7 +169,7 @@
     }
 
     .realigned-hero::after {
-        background: linear-gradient(100deg, rgb(8 47 73 / 49%), rgb(8 47 73 / 37%), rgb(8 51 68 / 22%));
+        background: linear-gradient(100deg, rgb(8 47 73 / 49%), rgb(8 47 73 / 37%), rgb(8 47 73 / 22%));
     }
 
     .realigned-hero .lead {
@@ -180,7 +182,7 @@
     .realigned-band {
         background:
             radial-gradient(ellipse 86% 58% at 8% 15%, rgba(125, 211, 252, 0.22) 0%, transparent 58%),
-            radial-gradient(ellipse 72% 54% at 94% 82%, rgba(32, 168, 223, 0.12) 0%, transparent 62%), #ffffff;
+            radial-gradient(ellipse 72% 54% at 94% 82%, rgb(14 165 233 / 12%) 0%, transparent 62%), #ffffff;
     }
 
     .realigned-card {

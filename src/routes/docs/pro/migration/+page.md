@@ -33,6 +33,8 @@ Make sure that you are a Jira administrator on both sites and that Advanced Stor
 5. Choose the `migration.json` file that you exported from Data Center.
 6. Select **Import**.
 
+### Import warnings
+
 The assistant lists the projects it can import. Fix any warnings before you continue:
 
 | Warning | What to do |
@@ -40,6 +42,8 @@ The assistant lists the projects it can import. Fix any warnings before you cont
 | Missing Project Keys | Migrate or create the project with the same key as the Data Center project. Story maps for a missing project are not imported. |
 | Missing Issue Types | Create a global issue type with the same name as the source type, then analyse the file again. |
 | Missing Link Types | Create an issue link type with the same name as the source type, then analyse the file again. |
+
+Source: the **Data Center Migration** assistant in Advanced Story Maps.
 
 When there are no unresolved warnings, select **Import now** and wait for **Projects imported**. Use **Import anyway** only if you accept that affected maps may need manual repair.
 

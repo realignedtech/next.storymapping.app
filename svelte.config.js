@@ -33,6 +33,18 @@ function imageDimensions(path) {
 	return null;
 }
 
+// Associate each Markdown table with its section heading after rehype-slug runs.
+function rehypeTableLabels() {
+	return (tree) => {
+		let headingId;
+		for (const node of tree.children) {
+			if (node.type !== 'element') continue;
+			if (/^h[1-6]$/.test(node.tagName)) headingId = node.properties.id;
+			if (node.tagName === 'table' && headingId) node.properties['aria-labelledby'] = headingId;
+		}
+	};
+}
+
 function rehypeImageAttributes() {
 	return (tree) => {
 		let seen = 0;
@@ -69,6 +81,7 @@ const config = {
 			rehypePlugins: [
 				rehypeImageAttributes,
 				rehypeSlug,
+				rehypeTableLabels,
 				[rehypeAutolinkHeadings, { behavior: 'wrap' }]
 			]
 		})
@@ -86,6 +99,14 @@ const config = {
 		// render-blocking stylesheet request, and repeat visits revalidate with
 		// a 304 instead of re-transferring it. Raise this if the CSS grows.
 		inlineStyleThreshold: 100000,
+		// Each prerendered page gets its own hash for the SvelteKit bootstrap.
+		// This policy is enforced together with Caddy's site-wide headers.
+		csp: {
+			mode: 'hash',
+			directives: {
+				'script-src': ['self', 'https://data.windshift.dev']
+			}
+		},
 		prerender: {
 			handleHttpError: 'warn'
 		}

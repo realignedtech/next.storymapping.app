@@ -24,7 +24,7 @@
 
 <SiteShell
 	headTitle="Advanced Story Maps for Jira - The User Story Mapping App"
-	description="See Advanced Story Maps for Jira in action: custom-field swimlanes, iteration planning, goal issues, and PNG export."
+	description="See how Advanced Story Maps for Jira helps teams group epics under goals, plan iterations with custom-field swimlanes, and export a roadmap as a PNG."
 	jsonLd={structuredData}
 >
 	{#snippet subnav()}<ShowcaseNav currentPage="advanced" />{/snippet}
@@ -85,7 +85,8 @@
 				</div>
 			</div>
 			<div class="mt-16 border-t border-[var(--border-subtle)] pt-10 text-center">
-				<p class="lead mx-auto max-w-3xl">Planning releases across projects? Read the <a href="/docs/pro/tutorials/multi-project-releases" class="inline-link">multi-project releases tutorial</a> or browse the <a href="/docs/pro/overview" class="inline-link">Advanced documentation</a>.</p>
+				<p class="lead mx-auto max-w-3xl">New to the app? The <a href="/docs/pro/features/using-the-app" class="inline-link">guide to using Advanced Story Maps</a> shows how to arrange issues, update estimates, and filter the board during planning.</p>
+				<p class="lead mx-auto mt-4 max-w-3xl">Planning releases across projects? Read the <a href="/docs/pro/tutorials/multi-project-releases" class="inline-link">multi-project releases tutorial</a> or browse the <a href="/docs/pro/overview" class="inline-link">Advanced documentation</a>.</p>
 			</div>
 		</div>
 	</section>

@@ -1,6 +1,6 @@
 ---
 title: 'Advanced Story Maps'
-description: "Advanced Story Maps for Jira adds custom-field swimlanes, iteration planning, goal issues, and PNG export to Jira."
+description: "Get started with Advanced Story Maps for Jira. Set up custom-field swimlanes, plan iterations, add goals above epics, and export a map as a PNG."
 ---
 
 Advanced Story Maps extends the core story-mapping workflow for teams with more complex Jira structures. Jira remains the source of truth, while each map provides a focused planning view of the issues, relationships, and fields the team already uses.
@@ -25,4 +25,8 @@ Advanced Story Maps extends the core story-mapping workflow for teams with more 
 3. Review [Map Types](/docs/pro/features/map-types) before choosing how the map receives its work.
 4. Configure the [Jira board connection](/docs/pro/features/board) and [map settings](/docs/pro/features/settings).
 
-For a specific planning pattern, use the [Advanced tutorials](/docs/pro/tutorials).
+Explore [Advanced features](/docs/pro/features) or follow the [planning tutorials](/docs/pro/tutorials) for a specific workflow.
+
+## Moving to another Jira site?
+
+Choose the guide for your source site: [Data Center to Cloud migration](/docs/pro/migration) or [Cloud to Cloud migration](/docs/pro/cloud-migration).

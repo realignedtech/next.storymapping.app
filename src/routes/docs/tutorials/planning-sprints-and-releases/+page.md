@@ -24,7 +24,7 @@ The sprint controls follow the sprint's state. When the team finishes, complete 
 
 Switch the view to **Releases**. Lanes follow the fix versions of the project, newest first by default. Drag issues into the version that should ship them, or create a version with **Add → Add Release**.
 
-Jira versions belong to a project, so an issue can only be assigned to a version of its own project. If you need to plan releases across several projects, that is what [Advanced Story Maps](/docs/support/freetopro) and its custom-field swimlanes are for.
+Jira versions belong to a project, so an issue can only be assigned to a version of its own project. Both editions group versions with the same name in one lane. If your teams use a shared custom field instead, follow the [multi-project releases tutorial](/docs/pro/tutorials/multi-project-releases) for Advanced Story Maps.
 
 ## When a lane is missing
 

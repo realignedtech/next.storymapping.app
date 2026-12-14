@@ -23,8 +23,6 @@ A static map can use Jira issue links for relationships or the map's internal as
 
 ## Map Type Comparison
 
-| Feature | Dynamic Maps | Static Maps |
-|---------|--------------|-------------|
 | Question | Dynamic map | Static map |
 |---|---|---|
 | What defines the issue scope? | The selected Jira board | Issues added to the map |
@@ -32,7 +30,7 @@ A static map can use Jira issue links for relationships or the map's internal as
 | How is the backbone ordered? | Jira rank and configured relationships | The order stored for the map |
 | Best fit | A board-driven view of active work | A curated planning view |
 
-## Best Practices
+Source: [Getting started with Advanced Story Maps](/docs/pro/setup) and [board configuration](/docs/pro/features/board).
 
 ## Next Steps
 

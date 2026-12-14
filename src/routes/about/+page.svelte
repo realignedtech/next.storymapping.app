@@ -142,7 +142,7 @@
 			</div>
 		</section>
 
-		<section aria-labelledby="author-title" class="site-section">
+		<section id="stefan-ernst" aria-labelledby="author-title" class="site-section scroll-mt-20">
 			<div class="site-container">
 				<div class="realigned-card grid gap-8 rounded-xl p-8 md:grid-cols-[auto_1fr] md:items-start md:p-10">
 					<div class="flex h-20 w-20 items-center justify-center rounded-full bg-[var(--action-soft)] text-2xl font-bold text-[var(--accent-cyan)]" aria-hidden="true">SE</div>

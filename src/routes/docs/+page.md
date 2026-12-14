@@ -1,5 +1,5 @@
 ---
-title: "Introduction"
+title: "Documentation overview"
 description: "What Story Maps for Jira does, how the map is built from Jira issues, and where to go next to set up your first map in a project."
 ---
 
@@ -28,7 +28,7 @@ A map is based on one agile board. Sprint and release lanes come from that board
 
 **Story Maps for Jira** builds maps from any agile board you can access, including boards that span several Jira projects. It includes multiple maps per project, sprint and release swimlanes, unified release swimlanes when projects share a version name, and configurable hierarchy types and links. It is available on the Atlassian Marketplace.
 
-**Advanced Story Maps for Jira** adds custom-field swimlanes for cross-project release planning, goal issues above the map, iteration timeframes, configurable cards, statistics, and PNG export. See [Moving to Advanced](/docs/support/freetopro) for the full comparison.
+**Advanced Story Maps for Jira** adds custom-field swimlanes for cross-project release planning, goal issues above the map, iteration timeframes, configurable cards, statistics, and PNG export. See [Moving to Advanced](/docs/support/freetopro) for the full comparison or open the [Advanced Story Maps documentation](/docs/pro).
 
 ## Start with a task
 
@@ -37,7 +37,8 @@ A map is based on one agile board. Sprint and release lanes come from that board
 - [Plan work into sprints and releases](/docs/tutorials/planning-sprints-and-releases)
 - [Read the best practices for story maps and journey maps](/docs/best-practices)
 - [Compare a story map with a journey map](/docs/best-practices/storyvsjourneymap)
-- [Resolve a permission or configuration problem](/docs/support/troubleshooting)
+- [Troubleshoot common permission and configuration issues](/docs/support/troubleshooting)
+- [Get support for Story Maps for Jira](/docs/support)
 
 ## Jira remains the source of truth
 

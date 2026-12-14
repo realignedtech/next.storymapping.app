@@ -25,7 +25,7 @@ Advanced Story Maps also has special support for built-in fields like Assignee o
 
 When changing any field using the built-in Jira edit dialog, the card fields will also automatically update - no need to reload the story map. Without context-switching, you can quickly change anything that might need work on your Jira Issues directly from the story map.
 
-<video class="article-demo" width="1246" height="718" autoplay loop muted playsinline controls preload="metadata" poster="/blog/Priority-poster.webp" aria-label="Changing a priority value on a story map issue card">
+<video class="article-demo" width="1246" height="718" muted playsinline controls preload="metadata" poster="/blog/Priority-poster.webp" aria-label="Changing a priority value on a story map issue card">
   <source src="/blog/Priority.mp4" type="video/mp4" />
   <track kind="captions" src="/blog/Priority-captions.vtt" srclang="en" label="English" />
   <a href="/blog/Priority.mp4">Watch the priority editing demonstration</a>.

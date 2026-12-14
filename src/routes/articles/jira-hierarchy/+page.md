@@ -1,6 +1,6 @@
 ---
 title: "Jira Hierarchy: Levels and What Sits Above an Epic"
-description: "Jira's default hierarchy has three levels. Here is what sits above an epic on Premium, what works on Free and Standard, and how to add a goal row on a story map."
+description: "Explore Jira's three hierarchy levels, what sits above an epic on Premium, and how to group epics under a goal on Free and Standard."
 date: "2026-11-11"
 ---
 
@@ -17,6 +17,8 @@ Every Jira Cloud site starts with the same three levels, from the top down:
 | Epic | A large body of work, usually several weeks to a few months, broken into smaller items |
 | Story, Task, Bug | The work a team plans and finishes in a sprint or on a board |
 | Subtask | A step inside one story, task or bug |
+
+Source: [Atlassian’s guide to the work type hierarchy](https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/).
 
 Each work item has one parent, set in the **Parent** field. (On older sites this was the separate "Epic Link" field.) A story can belong to one epic; a subtask belongs to one story, task or bug.
 
@@ -66,6 +68,8 @@ On Free and Standard, Epic is the top level and you can't add another. Teams use
 
 **Use labels, components or a custom field.** Tag epics with the initiative they serve. This is good for filters, dashboards and boards. But the tag isn't a work item, so it has no owner, status, description or due date of its own.
 
+## Ways to group epics by Jira plan
+
 | Route | Jira plan | Real work item at the top | Tree view | Roll-up |
 |---|---|---|---|---|
 | Levels above Epic | Premium, Enterprise | Yes | In Plans | In Plans |
@@ -73,6 +77,8 @@ On Free and Standard, Epic is the top level and you can't add another. Teams use
 | Issue links | Any | Yes | No | No |
 | Labels, components, fields | Any | No | No | No |
 | Goal row on a story map (below) | Any, with the app | Yes | On the map | Stories to epics |
+
+Sources: [Jira hierarchy settings](https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/) and [Advanced Story Maps hierarchy settings](/docs/pro/features/hierarchy).
 
 ## A goal row above your epics on a story map (any Jira plan)
 

@@ -8,4 +8,4 @@
 	];
 </script>
 
-<ProductTabs {tabs} active={currentPage} backHref="/" backLabel="Compare editions" />
+<ProductTabs {tabs} active={currentPage} backHref="/download" backLabel="Compare editions" />

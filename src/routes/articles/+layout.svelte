@@ -15,23 +15,23 @@
 			title: 'User story mapping in Jira: a worked example',
 			description: 'A step-by-step worked example of turning a Jira backlog into a user story map: agree the backbone, place the stories, and slice a release.',
 			date: '2022-07-19',
-			updated: '2026-11-03',
 			author: 'Stefan Ernst'
 		},
 		'/articles/jira-hierarchy': {
 			title: 'Jira Hierarchy: Levels and What Sits Above an Epic',
-			description: "Jira's default hierarchy has three levels. Here is what sits above an epic on Premium, what works on Free and Standard, and how to add a goal row on a story map.",
+			description: "Explore Jira's three hierarchy levels, what sits above an epic on Premium, and how to group epics under a goal on Free and Standard.",
 			date: '2026-11-11',
 			author: 'Stefan Ernst',
 			preloadImage: '/main/overview.png',
 			highlight: '/main/overview.png',
+			highlightWidth: 1162,
+			highlightHeight: 713,
 			highlightAlt: 'An Advanced Story Maps board in Jira: a top row of goals (Exploration, Decision) above a backbone of epics, with the stories for each epic underneath'
 		},
 		'/articles/how-to-do-cross-project-releases-in-jira': {
 			title: 'How to do Cross Project Releases in Jira',
 			description: 'Compare four practical ways to plan releases across several Jira projects, including cross-space releases in Jira plans, and keep fix versions useful.',
 			date: '2022-10-12',
-			updated: '2026-11-03',
 			author: 'Stefan Ernst',
 			preloadImage: '/blog/cross-project/crossproject3.png'
 		},

@@ -86,9 +86,9 @@
 
 		<p>Due to statutory requirements, Realigned Technology's website contains information that
 			enables immediate electronic contact with our company and direct communication with us, which
-			also includes a general address for so-called electronic mail (e-mail address).</p>
+			also includes a general address for so-called electronic mail (email address).</p>
 
-		<p>If you contact us via e-mail or via the contact form, your personal data will be stored
+		<p>If you contact us via email or via the contact form, your personal data will be stored
 			automatically. Such personal data provided by you on a voluntary basis will be stored for the purposes of
 			processing or contacting you.</p>
 

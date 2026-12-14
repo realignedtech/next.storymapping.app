@@ -100,13 +100,13 @@
 		background: white;
 	}
 	.lane, .lifted, .issue, .assignment { position: absolute; }
-	.lane { inset: 15% auto auto 11%; width: 63%; background: #f7f8fa; }
+	.lane { inset: 15% auto auto 11%; width: 63%; background: var(--board-surface); }
 	.slot { height: 5.2em; border: 1.5px dashed #388bff; border-radius: 4px; background: #e9f2ff; }
 	.lifted { width: 55%; right: 11%; bottom: 20%; font-size: 3.7cqw; transform: rotate(-5deg); }
 	.lifted .story { border: 1.5px solid #0c66e4; }
 	.issue { top: 14%; left: 12%; width: 70%; padding: 1.2em; }
 	.issue strong { font-size: 1.27em; margin-bottom: 0.3em; }
-	.field { display: flex; border-top: 1px solid #e1e5eb; padding-top: 0.65em; }
+	.field { display: flex; border-top: 1px solid var(--board-lane); padding-top: 0.65em; }
 	.field span { color: #44546f; width: 46%; }
 	.assignment {
 		right: 8%;

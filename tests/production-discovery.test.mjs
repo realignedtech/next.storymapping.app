@@ -90,25 +90,23 @@ test('sitemap lastmod dates come from page history, not one build-wide date', ()
 	assert.ok(dates.size > 5, `only ${dates.size} distinct lastmod value(s) across ${urls.length} URLs`);
 });
 
-test('docs TechArticle dateModified matches the sitemap date for that page', () => {
+test('documentation and blog dates agree with the sitemap and visible byline', () => {
 	const lastmod = new Map(
 		[...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod><\/url>/g)].map(
 			([, loc, date]) => [canonicalPathFor(new URL(loc).pathname), date]
 		)
 	);
-	let checked = 0;
-	for (const file of readdirSync('build/docs', { recursive: true }).filter((path) => String(path).endsWith('.html'))) {
-		const path = canonicalPathFor(`/docs/${String(file).replace(/\\/g, '/').replace(/\.html$/, '')}`);
-		const html = readFileSync(join('build/docs', String(file)), 'utf8');
+	for (const [path, modified] of lastmod) {
+		if (!/^\/(?:docs|articles)(?:\/|$)/.test(path)) continue;
+		const html = readFileSync(join('build', `${path}.html`), 'utf8');
 		const article = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
 			.flatMap((match) => [JSON.parse(match[1])].flat())
-			.find((item) => item['@type'] === 'TechArticle');
-		if (!article || !lastmod.has(path)) continue;
-		const expected = new Date(lastmod.get(path)) > new Date(article.datePublished) ? lastmod.get(path) : article.datePublished;
+			.find((item) => [item['@type']].flat().includes('TechArticle'));
+		assert.ok(article, `${path} missing article schema`);
+		const expected = new Date(modified) > new Date(article.datePublished) ? modified : article.datePublished;
 		assert.equal(article.dateModified, expected, `${path} dateModified`);
-		checked += 1;
+		assert.ok(html.includes(`<time datetime="${expected.slice(0, 10)}`), `${path} missing visible date`);
 	}
-	assert.ok(checked > 20, `only ${checked} docs pages checked`);
 });
 
 test('Organization sameAs names the Marketplace vendor profile (MA-98)', () => {

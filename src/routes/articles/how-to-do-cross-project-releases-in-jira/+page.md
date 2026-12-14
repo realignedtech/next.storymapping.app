@@ -51,6 +51,8 @@ There is an important limit: a cross-space release is a planning object inside t
 | Roadmap app | Medium | Yes, as fix versions | You want roadmap views as well as releases |
 | Cross-space release (Premium) | Medium | Only inside the plan | You already plan in Jira Premium plans |
 
+Sources: [Atlassian’s guide to cross-space releases](https://support.atlassian.com/jira-software-cloud/docs/create-a-cross-project-release-in-advanced-roadmaps/) and [Realigned’s multi-project releases tutorial](/docs/pro/tutorials/multi-project-releases). Setup effort is a relative estimate.
+
 ## Working with cross-project releases in a story map
 
 Story Maps for Jira works with all four options. Release swimlanes are part of the base edition, so a map built from a board that spans projects shows each project's versions.

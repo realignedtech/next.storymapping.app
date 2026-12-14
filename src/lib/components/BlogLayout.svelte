@@ -6,6 +6,8 @@
 	import { canonicalUrlFor, siteOrigin } from '$lib/seo/canonical.js';
 	import { articleSchema, breadcrumbSchema, videoObjectSchema } from '$lib/seo/schema.js';
 	import { articles } from '$lib/articles.js';
+	import lastmodByPath from '$lib/seo/lastmod.json';
+	import { formatDate } from '$lib/seo/date.js';
 
 	let { 
 		meta = {}, 
@@ -30,7 +32,7 @@
 	let relatedArticles = $derived(articles.filter((article) => article.href !== sourcePage));
 	let author = $derived(meta.author || '');
 	let publishedTime = $derived(meta.date ? new Date(`${meta.date}T00:00:00Z`).toISOString() : '');
-	let modifiedTime = $derived(meta.updated ? new Date(`${meta.updated}T00:00:00Z`).toISOString() : publishedTime);
+	let modifiedTime = $derived(lastmodByPath[sourcePage] || publishedTime);
 	let shareImage = $derived(meta.highlight ? `${siteOrigin}${meta.highlight}` : `${siteOrigin}/realignedOG.png`);
 	let structuredData = $derived.by(() => {
 		if (!meta.title) return [];
@@ -76,7 +78,7 @@
 
 <!-- Modal for images -->
 {#if showImage}
-	<div class="image-overlay" role="dialog" tabindex="-1" onclick={closeModal} onkeydown={(e) => e.key === 'Escape' && closeModal()}>
+	<div class="image-overlay" role="dialog" aria-label="Expanded article image" tabindex="-1" onclick={closeModal} onkeydown={(e) => e.key === 'Escape' && closeModal()}>
 		<img src={showImage} alt="" />
 	</div>
 {/if}
@@ -88,14 +90,17 @@
 				<a href="/blog" class="inline-flex items-center gap-2 underline-offset-4 hover:underline"><ArrowLeft size={16} /> Blog</a>
 			{/snippet}
 			{#snippet metadata()}
-				{author ? `${author} · ` : ''}<time datetime={publishedTime}>{new Date(meta.date)?.toDateString()}</time>{meta.updated ? ` · updated ${new Date(meta.updated)?.toDateString()}` : ''}
+				{author ? `${author} · ` : ''}<time datetime={publishedTime}>{formatDate(publishedTime)}</time>
+				{#if modifiedTime.slice(0, 10) > meta.date}
+					· Updated <time datetime={modifiedTime}>{formatDate(modifiedTime)}</time>
+				{/if}
 			{/snippet}
 		</PageHero>
 
 		<div class="site-container max-w-4xl py-10 sm:py-16">
 			{#if meta.highlight}
 				<button type="button" onclick={() => handleImageClick(meta.highlight)} class="product-frame mx-auto mb-10 block max-w-full cursor-zoom-in">
-					<img src={meta.highlight} alt={meta.highlightAlt || ""} />
+					<img src={meta.highlight} width={meta.highlightWidth} height={meta.highlightHeight} alt={meta.highlightAlt || ""} />
 				</button>
 			{/if}
 
@@ -118,7 +123,7 @@
 						{/each}
 					</ul>
 					<p class="lead mt-6">
-						New to the map? Start with <a href="/docs/getting-started" class="inline-link">the setup guide</a>, then compare <a href="/free-app" class="inline-link">Story Maps for Jira</a> and <a href="/showcase/advanced" class="inline-link">Advanced Story Maps</a>.
+						New to the map? Read the <a href="/docs/getting-started" class="inline-link">Getting Started guide</a>, then compare <a href="/free-app" class="inline-link">Story Maps for Jira</a> and <a href="/showcase/advanced" class="inline-link">Advanced Story Maps</a>.
 					</p>
 				</section>
 			{/if}

@@ -1,5 +1,7 @@
 <script>
-	let { onheadingschange = () => {}, children } = $props();
+	import { formatDate } from '$lib/seo/date.js';
+
+	let { modified, onheadingschange = () => {}, children } = $props();
 
 	let contentElement = $state();
 	let expandedImage = $state(null);
@@ -46,4 +48,7 @@
 	<div bind:this={contentElement} class="prose site-prose prose-img:cursor-zoom-in">
 		{@render children()}
 	</div>
+	<p class="mt-8 border-t border-[var(--border-subtle)] pt-4 text-sm text-[var(--text-muted)]">
+		Last updated <time datetime={modified}>{formatDate(modified)}</time>
+	</p>
 </article>

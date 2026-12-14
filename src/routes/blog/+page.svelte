@@ -1,6 +1,7 @@
 <script>
 	import SiteShell from '$lib/components/SiteShell.svelte';
 	import PageHero from '$lib/components/PageHero.svelte';
+	import { formatDate } from '$lib/seo/date.js';
 
 	const articles = [
 		{
@@ -72,7 +73,7 @@
 				{#each articles as article}
 					<article class="realigned-card flex h-full flex-col rounded-xl p-6 sm:p-7">
 						<time datetime={article.date} class="section-label">
-							{new Date(`${article.date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
+							{formatDate(article.date)}
 						</time>
 						<h2 class="mt-3 text-2xl font-bold tracking-tight">
 							<a href={article.href} class="transition-colors hover:text-[var(--accent-cyan)]">{article.title}</a>

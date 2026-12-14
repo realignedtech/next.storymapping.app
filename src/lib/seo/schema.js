@@ -54,6 +54,7 @@ export function softwareApplicationSchema({
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'SoftwareApplication',
+		'@id': `${url}#app`,
 		name,
 		description,
 		url,
@@ -98,7 +99,8 @@ export function techArticleSchema({
 export function articleSchema({ headline, description, url, datePublished, dateModified, image, author }) {
 	return {
 		'@context': 'https://schema.org',
-		'@type': 'Article',
+		// The blog's guides and release walkthroughs are technical posts.
+		'@type': ['BlogPosting', 'TechArticle'],
 		headline,
 		description,
 		url,
@@ -107,7 +109,7 @@ export function articleSchema({ headline, description, url, datePublished, dateM
 		dateModified: dateModified || datePublished,
 		...(image ? { image: [image] } : {}),
 		inLanguage: 'en',
-		author: author ? { '@type': 'Person', name: author } : { '@id': `${siteOrigin}/#organization` },
+		author: author ? personSchema({ name: author }) : { '@id': `${siteOrigin}/#organization` },
 		publisher: { '@id': `${siteOrigin}/#organization` }
 	};
 }
@@ -155,6 +157,7 @@ export function personSchema({ name, jobTitle, url, description }) {
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'Person',
+		'@id': `${siteOrigin}/about#${name.toLowerCase().replace(/\s+/g, '-')}`,
 		name,
 		...(jobTitle ? { jobTitle } : {}),
 		...(url ? { url } : {}),

@@ -19,7 +19,7 @@ This EULA agreement shall apply only to the Software supplied by Realigned Techn
 
 This Software License Agreement (the "Agreement") is a legal document that binds users of our products ("User" or "Users") to certain obligations contained herein.
 
-Realigned Technologies Ltd hereby grants you (User) a personal, non-transferable, non-exclusive licence to use the Realigned Technologies Products software on your devices in accordance with the terms of this EULA agreement.
+Realigned Technologies Ltd hereby grants you (User) a personal, non-transferable, non-exclusive license to use the Realigned Technologies Products software on your devices in accordance with the terms of this EULA agreement.
 
 You are permitted to load the Realigned Technologies Products software (for example a PC, laptop, mobile or tablet) under your control. You are responsible for ensuring your device meets the minimum requirements of the Realigned Technologies Products software.
 
@@ -32,7 +32,7 @@ You are not permitted to:
 
 Realigned Technologies Ltd shall at all times retain ownership of the Software as originally downloaded by you and all subsequent downloads of the Software by you. The Software (and the copyright, and other intellectual property rights of whatever nature in the Software, including any modifications made thereto) are and shall remain the property of Realigned Technologies Ltd.
 
-Realigned Technologies Ltd reserves the right to grant licences to use the Software to third parties.
+Realigned Technologies Ltd reserves the right to grant licenses to use the Software to third parties.
 
 ## Limited Warranty
 

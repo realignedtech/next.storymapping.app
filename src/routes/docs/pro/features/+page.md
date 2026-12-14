@@ -1,6 +1,6 @@
 ---
 title: 'Advanced Features'
-description: "Verified capabilities in Advanced Story Maps for Jira, from custom-field swimlanes to goals, roadmap, and PNG export."
+description: "Compare static and dynamic maps in Advanced Story Maps for Jira. Configure issue cards, group work by custom fields, and track progress toward goals."
 ---
 
 Advanced Story Maps adds flexible structure and planning controls to the core Story Maps experience. The app works with Jira issues, boards, links, and fields; it does not create a separate project record.

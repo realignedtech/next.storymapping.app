@@ -1,9 +1,9 @@
 ---
 title: 'Advanced Story Maps Tutorials'
-description: "Step-by-step tutorials for custom-field swimlanes, multi-project releases, and complex planning workflows."
+description: "Follow step-by-step tutorials for Advanced Story Maps for Jira to set up custom-field swimlanes and plan releases across multiple projects."
 ---
 
-These tutorials cover advanced features and complex workflows available in Advanced Story Maps. Each tutorial provides step-by-step instructions with practical examples.
+Use these tutorials to group issues by a custom field or coordinate a release across projects. Each example starts with the Jira configuration you need and shows how to check the result on your map.
 
 ## How to follow a tutorial
 
@@ -11,13 +11,8 @@ Each tutorial lists the settings it changes and the Jira data it reads, then wal
 
 ## Available Tutorials
 
-### Advanced Configuration
-
-- **[Custom Field Swimlanes](/docs/pro/tutorials/custom-field-swimlanes)** - Set up custom field swimlanes for advanced story map organization
-
-### Project Management
-
-- **[Multi-Project Releases](/docs/pro/tutorials/multi-project-releases)** - Coordinate releases across multiple Jira projects with a map built from a multi-project board
+- **[Custom Field Swimlanes](/docs/pro/tutorials/custom-field-swimlanes)** - Group issues by a shared field and update its value by moving a card.
+- **[Multi-Project Releases](/docs/pro/tutorials/multi-project-releases)** - Coordinate releases across multiple Jira projects with a map built from a multi-project board.
 
 ## Prerequisites
 

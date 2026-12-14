@@ -1,6 +1,6 @@
 ---
 title: "Privacy"
-description: "How Advanced Story Maps for Jira handles data, what is stored where, and how the app stays inside your Jira Cloud site."
+description: "Find out where Advanced Story Maps for Jira stores issue data and installation details, and how error reporting differs between Forge and Data Center."
 ---
 
 Read the [Data Processing Statement](/trust/privacy-policy) for the Realigned Technologies website.

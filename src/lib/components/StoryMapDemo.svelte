@@ -172,11 +172,11 @@
 	</div>
 </section>
 
-<dialog bind:this={dialog} aria-labelledby="issue-title" class="m-auto w-[min(24rem,92vw)] rounded-xl p-6 text-[#172b4d] shadow-xl backdrop:bg-slate-950/40">
+<dialog bind:this={dialog} aria-label={draft ? `Edit ${draft.key}: ${draft.title}` : 'Edit demo issue'} class="m-auto w-[min(24rem,92vw)] rounded-xl p-6 text-[#172b4d] shadow-xl backdrop:bg-slate-950/40">
 	{#if draft}
 		<form onsubmit={save}>
 			<div class="text-sm"><IssueKey issue={draft} /></div>
-			<h2 class="mb-5 mt-1 text-2xl font-bold" id="issue-title">{draft.title}</h2>
+			<h2 class="mb-5 mt-1 text-2xl font-bold">{draft.title}</h2>
 			<label>Epic
 				<select bind:value={draft.epic}>
 					{#each epics as epic, i}<option value={i}>{epic.title}</option>{/each}
@@ -213,8 +213,8 @@
 		display: flex;
 		justify-content: center;
 		padding: 0.55rem;
-		background: #f1f3f6;
-		border-bottom: 1px solid #e1e5eb;
+		background: var(--board-surface);
+		border-bottom: 1px solid var(--board-lane);
 		color: #505f79;
 		font-size: 0.75rem;
 	}
@@ -226,7 +226,7 @@
 		height: 0.625rem;
 		border-radius: 50%;
 		background: #ff6259;
-		box-shadow: 1rem 0 #ffbd40, 2rem 0 #32c84a;
+		box-shadow: 1rem 0 #fbbf24, 2rem 0 #32c84a;
 	}
 	.toolbar, .views, .views button, .hint, .meta, .lane-header {
 		display: flex;
@@ -236,15 +236,15 @@
 	.toolbar {
 		padding: 1rem 1.25rem;
 		justify-content: space-between;
-		border-bottom: 1px solid #e1e5eb;
+		border-bottom: 1px solid var(--board-lane);
 	}
 	.hint { margin-left: auto; margin-right: 0.75rem; color: #44546f; font-size: 0.8125rem; }
-	.views { border-radius: 5px; background: #f1f3f6; gap: 0.125rem; padding: 0.2rem; }
+	.views { border-radius: 5px; background: var(--board-surface); gap: 0.125rem; padding: 0.2rem; }
 	.views button { padding: 0.5rem 0.8rem; border-radius: 4px; font-weight: 600; justify-content: center; }
-	.views button:hover { background: #dce5f3; }
+	.views button:hover { background: var(--bg-surface-strong); }
 	.views button[aria-pressed="true"] { background: #0c66e4; color: white; }
 	.scroll-hint { display: none; }
-	.board-wrap { position: relative; overflow-x: auto; background: #f7f8fa; }
+	.board-wrap { position: relative; overflow-x: auto; background: var(--board-surface); }
 	.board { min-width: 57rem; padding: 1.25rem; }
 	.row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.625rem; }
 	.card {
@@ -275,7 +275,7 @@
 	.estimate, .count {
 		padding: 0.125rem 0.35rem;
 		border-radius: 3px;
-		background: #ebedf0;
+		background: var(--board-lane);
 		font-size: 0.75rem;
 		font-weight: 600;
 	}
@@ -289,11 +289,11 @@
 		flex-direction: column;
 		gap: 0.5rem;
 		border-radius: 5px;
-		background: #e9edf2;
+		background: var(--board-lane);
 		min-height: 5rem;
 	}
 	.story { cursor: grab; text-align: left; font-weight: 500; scroll-margin: 6rem 1rem 1rem; }
-	.story:hover { background: #f0f6ff; }
+	.story:hover { background: var(--bg-surface-hover); }
 	.dragging { opacity: 0.45; }
 	.active { background: #cce0ff; outline: 1px dashed #0c66e4; }
 	.before { box-shadow: 0 -3px #0c66e4; }
@@ -319,13 +319,13 @@
 			padding-top: 0.75rem;
 			color: #44546f;
 			font-size: 0.75rem;
-			background: #f7f8fa;
+			background: var(--board-surface);
 		}
 		.board { padding: 1rem; }
 	}
 	@container (max-width: 30rem) {
 		.toolbar { flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem; }
 		.views button { flex: 1; }
-		.lights { width: 0.45rem; height: 0.45rem; box-shadow: 0.7rem 0 #ffbd40, 1.4rem 0 #32c84a; }
+		.lights { width: 0.45rem; height: 0.45rem; box-shadow: 0.7rem 0 #fbbf24, 1.4rem 0 #32c84a; }
 	}
 </style>

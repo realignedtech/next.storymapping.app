@@ -19,7 +19,7 @@
 			name: 'Story Maps for Jira',
 			description:
 				'Turns a Jira backlog into a visual user story map for planning sprints and releases inside Jira.',
-			url: canonicalUrlFor('/')
+			url: canonicalUrlFor('/free-app')
 		})
 	];
 
@@ -150,7 +150,7 @@
 					{#each editions as edition}
 						<article class="realigned-card flex flex-col items-start p-6 sm:p-8">
 							<div class="flex items-center gap-4">
-								<img src={edition.icon} width="44" height="44" alt="" loading="lazy" />
+								<img src={edition.icon} width="44" height="44" alt="" />
 								<h3 class="text-2xl font-bold tracking-tight">{edition.name}</h3>
 							</div>
 							<p class="mt-5 text-[var(--text-secondary)]">{edition.description}</p>

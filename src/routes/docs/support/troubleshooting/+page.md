@@ -33,7 +33,7 @@ You need to manually reopen the old sprint and clear the field. [See here for mo
 
 If your map is based on a board that covers several projects, you will see the release versions of all these projects. Releases that share a name are unified into one swimlane, so a cross-project release such as "2026.4" appears once. An issue is still assigned to the version of its own project, which Jira requires.
 
-If your releases live in a custom field rather than fix versions, use the custom-field swimlane feature of [Advanced Story Maps for Jira](/docs/support/freetopro).
+If your releases live in a custom field rather than fix versions, see how to [set up custom-field swimlanes](/docs/pro/tutorials/custom-field-swimlanes) in Advanced Story Maps for Jira.
 
 ## Could not update estimate
 

@@ -1,6 +1,6 @@
 ---
 title: "Privacy Information"
-description: "How Story Maps for Jira handles data, what is stored where, and what the app never collects from your Jira Cloud site."
+description: "Learn how Story Maps for Jira handles your issues, sprints, and releases, what stays in Jira, and which installation details Atlassian Forge stores."
 ---
 
 Read the [Data Processing Statement](/trust/privacy-policy) for the Realigned Technologies website.
